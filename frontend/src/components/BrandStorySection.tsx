@@ -9,11 +9,11 @@ export default function BrandStorySection() {
   const brandPillars = [
     {
       title: "PURE FLAX LINEN",
-      desc: "Cultivated with natural moisture and spun to maintain a cool, porous drape in warm climates.",
+      desc: "Cultivated in Normandy with natural dew-retting. Spun to preserve porous, cool drape across warm climates.",
     },
     {
       title: "HERITAGE HANDLOOM",
-      desc: "Woven on manual shuttle looms across master artisan clusters, lending distinct depth to every thread.",
+      desc: "Woven on manual shuttle looms by artisan clusters in Bengal, lending distinct character to every thread.",
     },
     {
       title: "TIMELESS TAILORING",
@@ -22,47 +22,52 @@ export default function BrandStorySection() {
   ];
 
   return (
-    <section className="w-full bg-[#FAFAFA] py-16 sm:py-24 px-4 sm:px-8 border-b border-[#E5E7EB]" id="brand-story">
+    <section
+      aria-label="Brand Story and Craftsmanship Heritage"
+      className="w-full bg-[#ECEBE6] py-16 sm:py-24 px-6 sm:px-10 lg:px-16 border-b border-[#D6D5D0]"
+      id="brand-story"
+    >
       <div className="max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left Column: Editorial Imagery */}
-          <div className="lg:col-span-6 relative aspect-[4/5] sm:aspect-[1/1] overflow-hidden bg-gray-200 rounded-[8px] border border-[#E5E7EB]">
+          {/* Left Column: Architectural Imagery */}
+          <div className="lg:col-span-6 relative aspect-[4/5] sm:aspect-[1/1] overflow-hidden bg-[#E2E1DC] border border-[#D6D5D0]">
             <Image
               src="/assets/reference/fabric_story.jpg"
               alt="Artisan loom craftsmanship and linen fabric weave"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
+              className="object-cover object-center filter contrast-[105%]"
             />
-            <div className="absolute top-4 left-4 bg-white/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-black border border-[#E5E7EB]">
-              AUTHENTIC TEXTILE ARCHIVE
+            <div className="absolute top-4 left-4 bg-[#0E0E0E] text-white px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em]">
+              TEXTILE ARCHIVE &bull; 2026
             </div>
           </div>
 
           {/* Right Column: Editorial Narrative */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[2px] text-[#051A6E]">
+              <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.2em] text-[#555555] block mb-2">
                 OUR IDENTITY
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black mt-1 leading-[1.1]">
+              <h2 className="font-geometric text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-[#111111] leading-[1.08]">
                 CRAFTED FOR COMFORT. <br />
                 WOVEN TO ENDURE.
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal">
-              LOOMERA is founded on an uncompromising dedication to natural fibres. We reject synthetic blends in favor of European flax linen and traditional Indian handlooms that breathe effortlessly and soften with every wash.
+            <p className="font-inter text-sm sm:text-base text-[#555555] leading-relaxed">
+              LOOMERA was founded on an uncompromising dedication to natural fibres. We reject synthetic blends in favor of European flax linen and traditional Indian handlooms that breathe effortlessly, soften with every wash, and transcend fleeting seasonal trends.
             </p>
 
             {/* 3 Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 border-t border-[#E5E7EB]">
-              {brandPillars.map((pillar) => (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#D6D5D0]">
+              {brandPillars.map((pillar, idx) => (
                 <div key={pillar.title} className="flex flex-col gap-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-black">
+                  <span className="font-mono text-[10px] text-[#555555]">0{idx + 1}</span>
+                  <h3 className="font-geometric text-xs font-bold uppercase tracking-[0.15em] text-[#111111]">
                     {pillar.title}
-                  </h4>
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  </h3>
+                  <p className="font-inter text-xs text-[#555555] leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
@@ -72,16 +77,16 @@ export default function BrandStorySection() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/guides/linen-care"
-                className="btn-primary h-11 px-6 inline-flex items-center gap-2"
+                className="btn-primary min-w-[200px] text-center focus-luxury"
               >
-                <span>EXPLORE LINEN CARE GUIDE</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>EXPLORE LINEN GUIDE</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/collections/men"
-                className="btn-secondary h-11 px-6 inline-flex items-center gap-2"
+                className="btn-secondary min-w-[180px] text-center focus-luxury"
               >
-                <span>SHOP THE COLLECTION</span>
+                <span>SHOP COLLECTION</span>
               </Link>
             </div>
           </div>

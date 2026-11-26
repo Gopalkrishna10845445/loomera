@@ -17,6 +17,9 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
   const isFavorited = isInWishlist(product.title);
   const [justAdded, setJustAdded] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<string>(
+    product.sizes[0] || "M"
+  );
   const [selectedSwatch, setSelectedSwatch] = useState<string>(
     product.swatches[0]?.name || "Natural"
   );
@@ -27,7 +30,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     addToCart(
       product,
       selectedSwatch,
-      product.sizes[0] || "Standard",
+      selectedSize,
       1
     );
     setJustAdded(true);
@@ -40,14 +43,20 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     setSelectedSwatch(swatchName);
   };
 
+  const handleSizeClick = (e: React.MouseEvent, size: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSelectedSize(size);
+  };
+
   return (
     <div
-      className="product-card group flex flex-col justify-between bg-white border border-[#E5E7EB] hover:border-black transition-colors rounded-[8px] overflow-hidden h-full"
+      className="product-card group flex flex-col justify-between bg-white border border-[#D6D5D0] hover:border-[#111111] transition-all duration-200 rounded-none overflow-hidden h-full select-none"
       data-testid={`product-card-${product.id}`}
     >
       <div>
-        {/* Imagery Frame with 3:4 Aspect Ratio */}
-        <div className="relative w-full aspect-[3/4] bg-[#F5F5F5] overflow-hidden">
+        {/* Imagery Frame with 3:4 Aspect Ratio on Neutral Studio Backdrop */}
+        <div className="relative w-full aspect-[3/4] bg-[#E2E1DC] overflow-hidden">
           <Link
             href={`/products/${product.id}`}
             className="relative block w-full h-full focus-luxury"
@@ -63,20 +72,14 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             />
           </Link>
 
-          {/* ASOS-Style Promotional Badge */}
+          {/* Editorial Minimal Badge */}
           {product.badge && (
-            <span
-              className={`absolute top-2 left-2 text-[11px] uppercase px-2 py-0.5 font-bold tracking-wider rounded-none ${
-                product.badge.toLowerCase().includes("new")
-                  ? "bg-[#051A6E] text-white"
-                  : "bg-[#D92D20] text-white"
-              }`}
-            >
+            <span className="absolute top-2.5 left-2.5 text-[10px] uppercase px-2.5 py-1 font-inter font-semibold tracking-[0.18em] rounded-none bg-[#0E0E0E] text-white">
               {product.badge}
             </span>
           )}
 
-          {/* Minimal Line Wishlist Button */}
+          {/* Wishlist Control: Circular Translucent Disk (Deliberate Exception) */}
           <button
             type="button"
             onClick={(e) => {
@@ -90,65 +93,86 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
                 : `Add ${product.title} to wishlist`
             }
             title={isFavorited ? "Saved in Wishlist" : "Save to Wishlist"}
-            className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-black hover:text-[#D92D20] transition-colors cursor-pointer z-10"
+            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-[#111111] hover:text-[#D92D20] transition-colors cursor-pointer z-10 shadow-sm focus-luxury"
           >
             <Heart
-              className={`w-4 h-4 transition-colors ${
-                isFavorited ? "text-[#D92D20] fill-[#D92D20]" : "text-black"
+              className={`w-3.5 h-3.5 transition-colors ${
+                isFavorited ? "text-[#D92D20] fill-[#D92D20]" : "text-[#111111]"
               }`}
             />
           </button>
 
-          {/* Quick Add Overlay Bar (Square Corners, 44px Height) */}
+          {/* Quick Add Overlay Bar (Strict 0px Corners, 44px Height) */}
           <button
             type="button"
             onClick={handleQuickAdd}
-            aria-label={`Quick add ${product.title} in ${selectedSwatch}`}
-            className={`absolute bottom-0 inset-x-0 h-11 text-xs uppercase tracking-wider font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer z-10 ${
+            aria-label={`Quick add ${product.title} in size ${selectedSize}`}
+            className={`absolute bottom-0 inset-x-0 h-11 text-[11px] uppercase tracking-[0.16em] font-inter font-semibold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer z-10 rounded-none ${
               justAdded
-                ? "bg-[#027A48] text-white opacity-100 translate-y-0"
-                : "bg-black/90 text-white hover:bg-[#051A6E] opacity-95 sm:opacity-0 translate-y-0 sm:translate-y-full sm:group-hover:opacity-100 sm:group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0"
+                ? "bg-[#1E6B45] text-white opacity-100 translate-y-0"
+                : "bg-[#0E0E0E] text-white hover:bg-[#262626] opacity-95 sm:opacity-0 translate-y-0 sm:translate-y-full sm:group-hover:opacity-100 sm:group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0"
             }`}
           >
             {justAdded ? (
               <>
-                <Check className="w-4 h-4 stroke-[2.5]" />
+                <Check className="w-4 h-4 stroke-[2]" />
                 <span>ADDED TO BAG</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4" />
-                <span>QUICK ADD &bull; {product.sizes[0] || "STD"}</span>
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>QUICK ADD &bull; {selectedSize}</span>
               </>
             )}
           </button>
         </div>
 
         {/* Product Information */}
-        <div className="p-3.5 flex flex-col gap-1.5">
-          {/* Category Tag */}
-          <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold line-clamp-1">
+        <div className="p-4 flex flex-col gap-1.5 bg-white">
+          {/* Micro-label Category */}
+          <span className="font-inter text-[11px] uppercase tracking-[0.18em] text-[#555555] font-semibold line-clamp-1">
             {product.category}
           </span>
 
-          {/* Title */}
+          {/* Product Title (13px medium) */}
           <Link
             href={`/products/${product.id}`}
-            className="text-[13px] sm:text-[14px] font-bold text-black hover:text-[#051A6E] transition-colors line-clamp-2 min-h-[2.4rem] leading-snug tracking-tight"
+            className="font-inter text-[13px] font-medium text-[#111111] hover:text-[#555555] transition-colors line-clamp-1 leading-snug tracking-[0.02em] focus-luxury"
           >
             {product.title}
           </Link>
+
+          {/* Size Quick-Selection Chips */}
+          {product.sizes && product.sizes.length > 0 && (
+            <div className="flex items-center gap-1 pt-1 overflow-x-auto pb-0.5" role="group" aria-label="Available sizes">
+              {product.sizes.slice(0, 5).map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={(e) => handleSizeClick(e, size)}
+                  aria-label={`Select size ${size}`}
+                  className={`min-w-[24px] h-[22px] px-1 text-[10px] font-mono uppercase tracking-wider border rounded-none cursor-pointer transition-colors ${
+                    selectedSize === size
+                      ? "bg-[#0E0E0E] text-white border-[#0E0E0E]"
+                      : "bg-[#F4F3EF] text-[#555555] border-[#D6D5D0] hover:border-[#111111] hover:text-[#111111]"
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Footer: Price + Color Swatches */}
-      <div className="px-3.5 pb-3.5 pt-2 border-t border-[#E5E7EB] flex items-center justify-between">
+      <div className="px-4 pb-4 pt-2 border-t border-[#D6D5D0] flex items-center justify-between bg-white">
         <div className="flex items-baseline gap-2">
-          <span className="text-sm sm:text-base font-bold text-black tracking-tight">
+          <span className="font-inter text-[14px] font-semibold text-[#111111] tracking-tight">
             {formatInr(product.price)}
           </span>
           {product.isOnSale && product.originalPrice && (
-            <span className="text-xs text-gray-400 line-through font-normal">
+            <span className="font-inter text-xs text-[#555555] line-through font-normal">
               {formatInr(product.originalPrice)}
             </span>
           )}
@@ -169,10 +193,10 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
                 onClick={(e) => handleSwatchClick(e, swatch.name)}
                 title={`${swatch.name}${isSelected ? " (Selected)" : ""}`}
                 aria-label={`Select ${swatch.name} color`}
-                className={`w-3.5 h-3.5 rounded-full inline-block border transition-transform cursor-pointer ${
+                className={`w-3 h-3 rounded-full inline-block border transition-transform cursor-pointer ${
                   isSelected
-                    ? "ring-2 ring-black ring-offset-1 scale-110 border-transparent"
-                    : "border-gray-300 hover:scale-110"
+                    ? "ring-1 ring-[#111111] ring-offset-1 scale-110 border-transparent"
+                    : "border-[#D6D5D0] hover:scale-110"
                 }`}
                 style={{ backgroundColor: swatch.color }}
               />

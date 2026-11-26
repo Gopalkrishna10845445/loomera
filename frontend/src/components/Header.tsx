@@ -12,20 +12,18 @@ import {
   Heart,
   LogOut,
   Package,
-  ShieldAlert,
-  ChevronDown,
   ArrowRight,
-  HelpCircle,
+  ShieldAlert,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
-import { formatInr } from "@/lib/currency";
-import { SHIPPING_CONFIG } from "@/lib/pricing";
+import AnnouncementBar from "./AnnouncementBar";
 
-export function LoomeraWordmark({ className = "text-2xl sm:text-3xl" }: { className?: string }) {
+export function LoomeraWordmark({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`font-futura font-bold tracking-[0.14em] text-black uppercase select-none transition-colors ${className}`}
+      className={`font-geometric font-bold tracking-[0.08em] text-[#111111] uppercase select-none ${className}`}
+      style={{ fontSize: "24px", letterSpacing: "0.08em" }}
     >
       LOOMERA
     </span>
@@ -37,482 +35,348 @@ export default function Header() {
   const { user, logout } = useAuth();
   const { openCart, openSearch, totalItems, wishlist } = useCart();
 
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [collectionsDropdownOpen, setCollectionsDropdownOpen] = useState(false);
-  const userDropdownRef = useRef<HTMLDivElement>(null);
-  const collectionsDropdownRef = useRef<HTMLDivElement>(null);
+  const [editorialMenuOpen, setEditorialMenuOpen] = useState(false);
+  const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
+  const accountDropdownRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
 
-  // Close dropdowns on outside click
+  // Close account dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (userDropdownRef.current && !userDropdownRef.current.contains(target)) {
-        setUserDropdownOpen(false);
-      }
-      if (collectionsDropdownRef.current && !collectionsDropdownRef.current.contains(target)) {
-        setCollectionsDropdownOpen(false);
+      if (accountDropdownRef.current && !accountDropdownRef.current.contains(target)) {
+        setAccountDropdownOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close menus on Escape key
+  // Keyboard navigation & Escape key handling
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMobileMenuOpen(false);
-        setUserDropdownOpen(false);
-        setCollectionsDropdownOpen(false);
+        if (editorialMenuOpen) {
+          setEditorialMenuOpen(false);
+          menuTriggerRef.current?.focus();
+        }
+        setAccountDropdownOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [editorialMenuOpen]);
 
-  // Close mobile menu on route change
+  // Lock background scrolling when full-screen editorial menu is active
+  useEffect(() => {
+    if (editorialMenuOpen) {
+      document.body.style.overflow = "hidden";
+      menuCloseRef.current?.focus();
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [editorialMenuOpen]);
+
+  // Close menus on route navigation
   useEffect(() => {
     const timer = setTimeout(() => {
-      setMobileMenuOpen(false);
-      setUserDropdownOpen(false);
-      setCollectionsDropdownOpen(false);
+      setEditorialMenuOpen(false);
+      setAccountDropdownOpen(false);
     }, 0);
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  const navLinks = [
+  const leftNavLinks = [
     { label: "MEN", href: "/collections/men" },
     { label: "BOYS", href: "/collections/boys" },
-    { label: "NEW ARRIVALS", href: "/collections/new-arrivals" },
+    { label: "LINEN", href: "/collections/men" },
+    { label: "HANDLOOM", href: "/collections/handloom" },
   ];
 
-  const collectionItems = [
-    { label: "All Men's Wear", href: "/collections/men", desc: "Pure linen shirts, trousers & tailoring" },
-    { label: "Boys' Collection", href: "/collections/boys", desc: "Breathable natural fabrics for young gentlemen" },
-    { label: "Handloom Essentials", href: "/collections/handloom", desc: "Artisanal kurtas & heritage loom textures" },
-    { label: "New Season Arrivals", href: "/collections/new-arrivals", desc: "Latest tailoring silhouettes and cuts" },
+  const fullScreenLinks = [
+    { label: "MEN", href: "/collections/men", category: "Tailored Linen & Casuals" },
+    { label: "BOYS", href: "/collections/boys", category: "Young Gentlemen's Wardrobe" },
+    { label: "LINEN COLLECTION", href: "/collections/men", category: "Pure European Flax Edits" },
+    { label: "HANDLOOM COLLECTION", href: "/collections/handloom", category: "Heritage Bengal Weaves" },
+    { label: "NEW ARRIVALS", href: "/collections/new-arrivals", category: "Season 2026 Drops" },
+    { label: "ABOUT LOOMERA", href: "/guides/linen-care", category: "Philosophy & Textile Craft" },
   ];
 
   return (
-    <header className="w-full bg-white sticky top-0 z-40 border-b border-[#E5E7EB] transition-colors">
-      {/* Tier A: Utility Topbar (Charcoal #2D2D2D) */}
-      <div className="w-full bg-[#2D2D2D] text-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-between text-[11px] sm:text-xs font-futura tracking-wider">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-white uppercase tracking-wider">
-              FREE SHIPPING ON ORDERS OVER {formatInr(SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD_INR)}
-            </span>
-          </div>
+    <>
+      {/* BAND 1 — ANNOUNCEMENT BAR (32px, #0E0E0E) */}
+      <AnnouncementBar />
 
-          <div className="hidden md:flex items-center gap-5 text-gray-300">
-            <Link
-              href="/orders"
-              className="hover:text-white transition-colors uppercase font-medium flex items-center gap-1"
-            >
-              <Package className="w-3.5 h-3.5" />
-              <span>Track Order</span>
-            </Link>
-            <span className="text-gray-500">|</span>
-            <Link
-              href="/guides/linen-care"
-              className="hover:text-white transition-colors uppercase font-medium flex items-center gap-1"
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>Care Guide & Help</span>
-            </Link>
-            <span className="text-gray-500">|</span>
-            <span className="flex items-center gap-1 text-gray-300 select-none">
-              <span>INDIA (₹)</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Tier B: Main Commercial Navigation */}
-      <div className="w-full bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Left: Mobile Menu Trigger + Brand Wordmark */}
-          <div className="flex items-center gap-3 sm:gap-6 flex-shrink-0">
+      {/* BAND 2 — MAIN NAVIGATION (72px, Responsive 3-Column / Flex Grid) */}
+      <header
+        className="w-full bg-[#ECEBE6]/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#D6D5D0] transition-colors"
+        style={{ minHeight: "72px" }}
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-[72px] flex lg:grid lg:grid-cols-3 items-center justify-between">
+          {/* COLUMN 1: LEFT NAVIGATION & MENU TRIGGER */}
+          <div className="flex items-center gap-4 lg:gap-6">
+            {/* Mobile / Editorial Menu Trigger */}
             <button
+              ref={menuTriggerRef}
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 -ml-2 text-black hover:text-[#051A6E] transition-colors cursor-pointer"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
+              onClick={() => setEditorialMenuOpen(true)}
+              aria-label="Open editorial navigation menu"
+              aria-expanded={editorialMenuOpen}
+              className="flex items-center gap-2 p-1.5 -ml-1 text-[#111111] hover:opacity-70 transition-opacity cursor-pointer focus-luxury"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 stroke-[2]" /> : <Menu className="w-6 h-6 stroke-[2]" />}
+              <Menu className="w-5 h-5 stroke-[1.5]" />
+              <span className="hidden xl:inline-block font-inter text-[11px] font-semibold uppercase tracking-[0.18em]">
+                MENU
+              </span>
             </button>
 
-            <Link
-              href="/"
-              className="flex items-center focus-luxury py-1"
-              aria-label="LOOMERA Home"
-            >
-              <LoomeraWordmark />
-            </Link>
-          </div>
-
-          {/* Desktop Category Navigation */}
-          <nav
-            className="hidden lg:flex items-center gap-6 xl:gap-8 flex-shrink-0"
-            aria-label="Primary Navigation"
-          >
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
+            {/* Desktop Quick Category Links */}
+            <nav aria-label="Department navigation" className="hidden lg:flex items-center gap-6">
+              {leftNavLinks.map((link) => (
                 <Link
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
-                  className={`text-xs xl:text-[13px] font-futura uppercase font-bold tracking-[1.2px] py-2 transition-colors relative ${
-                    isActive ? "text-[#051A6E]" : "text-black hover:text-[#051A6E]"
-                  }`}
+                  className="font-inter text-[12px] font-semibold uppercase tracking-[0.15em] text-[#111111] hover:text-[#555555] transition-colors duration-150 focus-luxury relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#111111] hover:after:w-full after:transition-all after:duration-200"
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#051A6E]" />
-                  )}
                 </Link>
-              );
-            })}
-
-            {/* COLLECTIONS Dropdown Menu */}
-            <div className="relative" ref={collectionsDropdownRef}>
-              <button
-                type="button"
-                onClick={() => setCollectionsDropdownOpen(!collectionsDropdownOpen)}
-                className={`text-xs xl:text-[13px] font-futura uppercase font-bold tracking-[1.2px] py-2 transition-colors flex items-center gap-1 cursor-pointer ${
-                  pathname.startsWith("/collections") ? "text-[#051A6E]" : "text-black hover:text-[#051A6E]"
-                }`}
-                aria-expanded={collectionsDropdownOpen}
-              >
-                <span>COLLECTIONS</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${collectionsDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {collectionsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-white border border-[#E5E7EB] shadow-lg py-2 z-50">
-                  {collectionItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setCollectionsDropdownOpen(false)}
-                      className="block px-4 py-2.5 hover:bg-gray-50 transition-colors"
-                    >
-                      <span className="block text-xs font-bold uppercase tracking-wider text-black">
-                        {item.label}
-                      </span>
-                      <span className="block text-[11px] text-gray-500 mt-0.5">
-                        {item.desc}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* GUIDES Link */}
-            <Link
-              href="/guides/linen-care"
-              className={`text-xs xl:text-[13px] font-futura uppercase font-bold tracking-[1.2px] py-2 transition-colors relative ${
-                pathname === "/guides/linen-care" ? "text-[#051A6E]" : "text-black hover:text-[#051A6E]"
-              }`}
-            >
-              GUIDES
-              {pathname === "/guides/linen-care" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#051A6E]" />
-              )}
-            </Link>
-          </nav>
-
-          {/* Center/Right: ASOS-style Pill Search Input */}
-          <div className="flex-1 max-w-xl mx-2 hidden sm:block">
-            <div
-              onClick={openSearch}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  openSearch();
-                }
-              }}
-              className="w-full h-11 px-4.5 rounded-full bg-white hover:bg-gray-50 border border-[#E5E7EB] hover:border-gray-400 flex items-center gap-3 cursor-pointer transition-colors"
-              aria-label="Open search catalog"
-            >
-              <Search className="w-4 h-4 text-gray-400 flex-shrink-0" />
-              <span className="text-xs text-gray-500 truncate tracking-wide">
-                Search for linen shirts, kurtas, boys wear...
-              </span>
-            </div>
+              ))}
+            </nav>
           </div>
 
-          {/* Right Action Icons: Search (mobile), Account, Wishlist, Bag */}
-          <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
-            {/* Mobile Search Button */}
+          {/* COLUMN 2: CENTER WORDMARK */}
+          <div className="flex items-center justify-center text-center">
+            <Link
+              href="/"
+              className="inline-block focus-luxury group py-1"
+              aria-label="LOOMERA Storefront Home"
+            >
+              <LoomeraWordmark className="text-xl sm:text-2xl group-hover:opacity-80 transition-opacity" />
+            </Link>
+          </div>
+
+          {/* COLUMN 3: RIGHT UTILITIES (Search, Account, Wishlist, Bag) */}
+          <div className="flex items-center justify-end gap-1.5 sm:gap-4 text-[#111111]">
+            {/* Search */}
             <button
               type="button"
               onClick={openSearch}
-              className="sm:hidden p-2 text-black hover:text-[#051A6E] transition-colors cursor-pointer"
-              aria-label="Search"
+              aria-label="Search catalog and fabrics"
+              title="Search (Ctrl+K)"
+              className="p-2 hover:opacity-60 transition-opacity cursor-pointer focus-luxury"
             >
-              <Search className="w-5 h-5 stroke-[2]" />
+              <Search className="w-4 h-4 stroke-[1.5]" style={{ width: "16px", height: "16px" }} />
             </button>
 
-            {/* Wishlist Link */}
-            <Link
-              href="/account#wishlist"
-              className="p-2 text-black hover:text-[#051A6E] transition-colors relative cursor-pointer"
-              aria-label={`Wishlist (${wishlist.length} saved)`}
-            >
-              <Heart className="w-5 h-5 stroke-[1.8]" />
-              {wishlist.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-[#051A6E] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
-                  {wishlist.length}
-                </span>
-              )}
-            </Link>
-
-            {/* Account Dropdown */}
-            <div className="relative" ref={userDropdownRef}>
+            {/* Account & Profile Dropdown */}
+            <div className="relative" ref={accountDropdownRef}>
               <button
                 type="button"
-                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="p-2 text-black hover:text-[#051A6E] transition-colors flex items-center gap-1 cursor-pointer"
-                aria-label="Account menu"
-                aria-expanded={userDropdownOpen}
+                onClick={() => setAccountDropdownOpen(!accountDropdownOpen)}
+                aria-label="Customer account and authentication"
+                aria-expanded={accountDropdownOpen}
+                className="p-2 hover:opacity-60 transition-opacity cursor-pointer focus-luxury flex items-center gap-1"
               >
-                <User className="w-5 h-5 stroke-[1.8]" />
-                <ChevronDown className="hidden md:block w-3 h-3 text-gray-500" />
+                <User className="w-4 h-4 stroke-[1.5]" style={{ width: "16px", height: "16px" }} />
+                {user && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#111111] hidden sm:inline-block" />
+                )}
               </button>
 
-              {userDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white border border-[#E5E7EB] shadow-xl py-2 z-50">
+              {accountDropdownOpen && (
+                <div
+                  className="absolute right-0 top-full mt-2 w-56 bg-[#0E0E0E] text-white border border-[#262626] shadow-2xl py-3 px-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                  role="menu"
+                >
                   {user ? (
                     <>
-                      <div className="px-4 py-3 border-b border-[#E5E7EB] bg-gray-50">
-                        <p className="text-xs font-bold text-black uppercase tracking-wider truncate">
-                          {user.fullName || "Patron"}
-                        </p>
-                        <p className="text-[11px] text-gray-500 truncate mt-0.5">
-                          {user.email}
-                        </p>
+                      <div className="px-3 py-2 border-b border-[#222222] mb-2">
+                        <p className="text-[10px] font-mono uppercase text-[#A3A3A3]">Signed In As</p>
+                        <p className="text-xs font-semibold truncate text-white">{user.fullName || user.email}</p>
                       </div>
-
                       <Link
                         href="/account"
-                        onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-black font-semibold hover:bg-gray-50 transition-colors uppercase tracking-wider"
+                        className="flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wider text-[#C8C8C8] hover:text-white hover:bg-[#1a1a1a] transition-colors"
+                        role="menuitem"
                       >
-                        <User className="w-4 h-4 text-gray-600" />
-                        <span>My Account</span>
+                        <User className="w-3.5 h-3.5" />
+                        <span>My Profile</span>
                       </Link>
-
                       <Link
                         href="/orders"
-                        onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-black font-semibold hover:bg-gray-50 transition-colors uppercase tracking-wider"
+                        className="flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wider text-[#C8C8C8] hover:text-white hover:bg-[#1a1a1a] transition-colors"
+                        role="menuitem"
                       >
-                        <Package className="w-4 h-4 text-gray-600" />
+                        <Package className="w-3.5 h-3.5" />
                         <span>My Orders</span>
                       </Link>
-
-                      {(user.role === "ADMIN" || user.role === "SUPER_ADMIN") && (
+                      {user.role === "ADMIN" && (
                         <Link
                           href="/admin"
-                          onClick={() => setUserDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-[#051A6E] font-bold hover:bg-blue-50 transition-colors uppercase tracking-wider border-t border-[#E5E7EB]"
+                          className="flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wider text-amber-400 hover:text-amber-300 hover:bg-[#1a1a1a] transition-colors"
+                          role="menuitem"
                         >
-                          <ShieldAlert className="w-4 h-4 text-[#051A6E]" />
-                          <span>Admin Intelligence</span>
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                          <span>Admin Console</span>
                         </Link>
                       )}
-
-                      <div className="border-t border-[#E5E7EB] pt-1 mt-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setUserDropdownOpen(false);
-                            logout();
-                          }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs text-red-600 font-semibold hover:bg-red-50 transition-colors uppercase tracking-wider cursor-pointer text-left"
-                        >
-                          <LogOut className="w-4 h-4" />
-                          <span>Sign Out</span>
-                        </button>
-                      </div>
+                      <div className="border-t border-[#222222] my-1" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          logout();
+                          setAccountDropdownOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wider text-red-400 hover:text-red-300 hover:bg-[#1a1a1a] transition-colors text-left cursor-pointer"
+                        role="menuitem"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
                     </>
                   ) : (
-                    <div className="p-4 flex flex-col gap-3">
-                      <div className="text-center pb-2 border-b border-[#E5E7EB]">
-                        <p className="text-xs font-bold uppercase tracking-wider text-black">
-                          Welcome to LOOMERA
-                        </p>
-                        <p className="text-[11px] text-gray-500 mt-1">
-                          Sign in for order tracking &amp; saved wardrobes.
-                        </p>
+                    <>
+                      <div className="px-3 py-2 border-b border-[#222222] mb-2">
+                        <p className="text-[11px] font-medium text-white">Client Services</p>
+                        <p className="text-[10px] text-[#A3A3A3] mt-0.5">Sign in to track orders &amp; bag</p>
                       </div>
                       <Link
                         href="/login"
-                        onClick={() => setUserDropdownOpen(false)}
-                        className="btn-primary w-full text-center"
+                        className="block w-full py-2.5 px-3 bg-white text-[#0E0E0E] text-center text-xs font-semibold uppercase tracking-wider hover:bg-[#ECEBE6] transition-colors mb-2"
+                        role="menuitem"
                       >
                         Sign In
                       </Link>
                       <Link
                         href="/register"
-                        onClick={() => setUserDropdownOpen(false)}
-                        className="btn-secondary w-full text-center"
+                        className="block w-full py-2 px-3 text-center text-xs font-medium uppercase tracking-wider text-[#C8C8C8] hover:text-white hover:bg-[#1a1a1a] transition-colors"
+                        role="menuitem"
                       >
                         Create Account
                       </Link>
-                    </div>
+                    </>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Shopping Bag Button (with live badge) */}
+            {/* Wishlist */}
+            <Link
+              href="/collections/men"
+              aria-label={`Wishlist items (${wishlist.length})`}
+              title="Saved Items"
+              className="p-2 hover:opacity-60 transition-opacity cursor-pointer focus-luxury relative"
+            >
+              <Heart className="w-4 h-4 stroke-[1.5]" style={{ width: "16px", height: "16px" }} />
+              {wishlist.length > 0 && (
+                <span className="absolute top-1 right-0.5 min-w-[14px] h-[14px] px-1 bg-[#111111] text-white text-[9px] font-mono flex items-center justify-center leading-none">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+
+            {/* Shopping Bag */}
             <button
               type="button"
               onClick={openCart}
-              className="p-2 text-black hover:text-[#051A6E] transition-colors relative cursor-pointer"
-              aria-label={`Shopping Bag with ${totalItems} items`}
+              aria-label={`Shopping bag containing ${totalItems} items`}
+              title="Shopping Bag"
+              className="p-2 hover:opacity-60 transition-opacity cursor-pointer focus-luxury relative flex items-center gap-1.5"
             >
-              <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
+              <ShoppingBag className="w-4 h-4 stroke-[1.5]" style={{ width: "16px", height: "16px" }} />
               {totalItems > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-[#051A6E] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className="min-w-[16px] h-[16px] px-1 bg-[#111111] text-white text-[10px] font-mono flex items-center justify-center leading-none">
                   {totalItems}
                 </span>
               )}
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Tier C: Full-Width Promotional Banner (#051A6E Navy) */}
-      <div className="w-full bg-[#051A6E] text-white border-t border-blue-900/40">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center text-xs sm:text-sm font-futura tracking-wider font-bold uppercase">
-          <span>THE SUMMER EDIT: PURE LINEN ESSENTIALS FOR MEN &amp; BOYS</span>
-          <div className="flex items-center gap-3">
+      {/* FULL-SCREEN EDITORIAL NAVIGATION EXPERIENCE */}
+      {editorialMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-screen editorial menu"
+          className="fixed inset-0 z-50 bg-[#0E0E0E] text-white flex flex-col justify-between overflow-y-auto animate-in fade-in duration-200"
+        >
+          {/* Top Bar with Close Control */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 flex items-center justify-between border-b border-[#222222]">
             <Link
-              href="/collections/men"
-              className="underline underline-offset-4 hover:text-gray-200 transition-colors"
+              href="/"
+              onClick={() => setEditorialMenuOpen(false)}
+              className="font-geometric text-2xl font-bold tracking-[0.14em] text-white uppercase focus-luxury"
             >
-              SHOP MEN
+              LOOMERA
             </Link>
-            <span>&bull;</span>
-            <Link
-              href="/collections/boys"
-              className="underline underline-offset-4 hover:text-gray-200 transition-colors"
+
+            <button
+              ref={menuCloseRef}
+              type="button"
+              onClick={() => setEditorialMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className="flex items-center gap-2 p-2 text-white hover:text-[#C8C8C8] transition-colors cursor-pointer focus-luxury"
             >
-              SHOP BOYS
-            </Link>
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] hidden sm:inline-block">
+                CLOSE [ESC]
+              </span>
+              <X className="w-6 h-6 stroke-[1.5]" />
+            </button>
           </div>
-        </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex">
-          <div className="w-4/5 max-w-sm bg-white h-full flex flex-col p-6 shadow-2xl overflow-y-auto">
-            <div className="flex items-center justify-between pb-6 border-b border-[#E5E7EB]">
-              <LoomeraWordmark className="text-xl" />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 -mr-2 text-black hover:text-[#051A6E] cursor-pointer"
-                aria-label="Close navigation"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
+          {/* Center Category Links (Large Scale Editorial Typography) */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-12 flex-1 flex flex-col justify-center">
+            <nav aria-label="Editorial master directory" className="flex flex-col gap-4 sm:gap-6">
+              {fullScreenLinks.map((item, idx) => (
+                <div
+                  key={item.label}
+                  className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-[#222222] hover:border-white transition-colors"
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setEditorialMenuOpen(false)}
+                    className="font-geometric text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white group-hover:translate-x-2 transition-transform duration-200 focus-luxury flex items-center gap-4"
+                  >
+                    <span className="text-xs sm:text-sm font-mono text-[#555555] font-normal">
+                      0{idx + 1}
+                    </span>
+                    <span>{item.label}</span>
+                  </Link>
 
-            <div className="py-6 flex flex-col gap-4">
-              <Link
-                href="/collections/men"
-                className="text-base font-futura font-bold uppercase tracking-wider text-black hover:text-[#051A6E] py-1 border-b border-gray-100 flex items-center justify-between"
-              >
-                <span>MEN</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
+                  <span className="text-xs sm:text-sm font-mono uppercase text-[#A3A3A3] mt-1 sm:mt-0 tracking-[0.15em] flex items-center gap-2">
+                    <span>{item.category}</span>
+                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                  </span>
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          {/* Bottom Bar: Editorial Footer Details */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 border-t border-[#222222] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#A3A3A3]">
+            <div className="flex items-center gap-6">
+              <Link href="/orders" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                TRACK ORDER
               </Link>
-
-              <Link
-                href="/collections/boys"
-                className="text-base font-futura font-bold uppercase tracking-wider text-black hover:text-[#051A6E] py-1 border-b border-gray-100 flex items-center justify-between"
-              >
-                <span>BOYS</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
+              <Link href="/guides/linen-care" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                LINEN CARE
               </Link>
-
-              <Link
-                href="/collections/new-arrivals"
-                className="text-base font-futura font-bold uppercase tracking-wider text-black hover:text-[#051A6E] py-1 border-b border-gray-100 flex items-center justify-between"
-              >
-                <span>NEW ARRIVALS</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-
-              <Link
-                href="/collections/handloom"
-                className="text-base font-futura font-bold uppercase tracking-wider text-black hover:text-[#051A6E] py-1 border-b border-gray-100 flex items-center justify-between"
-              >
-                <span>HANDLOOM COLLECTION</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-
-              <Link
-                href="/guides/linen-care"
-                className="text-base font-futura font-bold uppercase tracking-wider text-black hover:text-[#051A6E] py-1 border-b border-gray-100 flex items-center justify-between"
-              >
-                <span>LINEN CARE GUIDE</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
+              <Link href="/checkout" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                CHECKOUT
               </Link>
             </div>
-
-            <div className="mt-auto pt-6 border-t border-[#E5E7EB] flex flex-col gap-3">
-              {user ? (
-                <>
-                  <Link
-                    href="/account"
-                    className="btn-secondary w-full text-center"
-                  >
-                    My Account ({user.fullName || "Patron"})
-                  </Link>
-                  <Link
-                    href="/orders"
-                    className="btn-secondary w-full text-center"
-                  >
-                    My Orders
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => logout()}
-                    className="text-xs uppercase font-bold text-red-600 py-2 text-center"
-                  >
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="btn-primary w-full text-center"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="btn-secondary w-full text-center"
-                  >
-                    Register
-                  </Link>
-                </>
-              )}
+            <div>
+              <span>HIGH-CONTRAST EDITORIAL MONOCHROME &bull; 2026</span>
             </div>
           </div>
-          <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
         </div>
       )}
-    </header>
+    </>
   );
 }

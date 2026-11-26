@@ -22,16 +22,19 @@ export default function Footer() {
   };
 
   return (
-    <footer id="footer" className="w-full bg-[#2D2D2D] text-white border-t border-gray-800">
-      {/* Newsletter Signup Banner */}
-      <div className="w-full bg-black/40 border-b border-gray-800 py-10 px-4 sm:px-8">
-        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="max-w-xl text-center md:text-left">
-            <h3 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
-              SIGN UP FOR 10% OFF YOUR FIRST ORDER
+    <footer id="footer" aria-label="Storefront footer" className="w-full bg-[#0E0E0E] text-white border-t border-[#222222]">
+      {/* Editorial Newsletter Strip */}
+      <div className="w-full bg-[#141414] border-b border-[#222222] py-12 px-6 sm:px-10 lg:px-16">
+        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3] block mb-1">
+              THE LOOMERA DISPATCH
+            </span>
+            <h3 className="font-geometric text-xl sm:text-2xl font-bold uppercase tracking-tight text-white">
+              SIGN UP FOR PRIVATE EDITS &amp; SEASON DROPS
             </h3>
-            <p className="text-xs sm:text-sm text-gray-400 mt-1">
-              Be the first to hear about seasonal collections, private edits, and linen care essentials.
+            <p className="font-inter text-xs text-[#A3A3A3] mt-1.5 leading-relaxed">
+              Curated notifications regarding limited-batch European flax drops, artisanal handloom releases, and textile care guides.
             </p>
           </div>
 
@@ -42,11 +45,11 @@ export default function Footer() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
               aria-label="Newsletter email address"
-              className="bg-white text-black px-4 py-3 h-11 text-xs sm:text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-[#051A6E]"
+              className="bg-[#0E0E0E] text-white border border-[#333333] px-4 py-3 h-11 text-xs sm:text-sm w-full sm:w-72 focus:outline-none focus:border-white rounded-none transition-colors"
             />
             <button
               type="submit"
-              className="btn-primary h-11 px-6 whitespace-nowrap"
+              className="btn-white h-11 px-6 whitespace-nowrap cursor-pointer"
             >
               SUBSCRIBE
             </button>
@@ -54,30 +57,32 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Main Footer Content */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14">
+      {/* Main Footer Directory */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Column 1: Brand Info */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1 flex flex-col gap-4">
-            <span className="text-2xl font-bold font-futura tracking-[0.14em] text-white uppercase">
+            <span className="font-geometric text-2xl font-bold tracking-[0.08em] text-white uppercase">
               LOOMERA
             </span>
-            <p className="text-xs text-gray-400 leading-relaxed max-w-xs">
+            <p className="font-inter text-xs text-[#A3A3A3] leading-relaxed max-w-xs">
               Modern men&apos;s and boys&apos; fashion commerce sculpted from pure European flax linen, organic cotton, and heritage Indian handlooms.
             </p>
-            <div className="flex items-center gap-4 text-sm text-gray-400 pt-2">
-              <span className="hover:text-white transition-colors cursor-pointer" title="Instagram">INSTAGRAM</span>
-              <span className="hover:text-white transition-colors cursor-pointer" title="Twitter / X">TWITTER</span>
-              <span className="hover:text-white transition-colors cursor-pointer" title="Facebook">FACEBOOK</span>
+            <div className="flex items-center gap-4 text-xs font-mono text-[#A3A3A3] pt-2">
+              <span className="hover:text-white transition-colors cursor-pointer" title="Instagram">IG</span>
+              <span>/</span>
+              <span className="hover:text-white transition-colors cursor-pointer" title="Twitter / X">X</span>
+              <span>/</span>
+              <span className="hover:text-white transition-colors cursor-pointer" title="Facebook">FB</span>
             </div>
           </div>
 
           {/* Column 2: Customer Service */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="font-geometric text-xs font-bold uppercase tracking-[0.16em] text-white">
               CUSTOMER SERVICE
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-gray-400">
+            <ul className="flex flex-col gap-2.5 font-inter text-xs text-[#A3A3A3]">
               <li>
                 <Link href="/guides/linen-care" className="hover:text-white transition-colors">
                   Help &amp; FAQs
@@ -99,7 +104,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/guides/linen-care" className="hover:text-white transition-colors">
-                  Size Guide
+                  Size &amp; Fit Guide
                 </Link>
               </li>
             </ul>
@@ -107,10 +112,10 @@ export default function Footer() {
 
           {/* Column 3: Shopping & Collections */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="font-geometric text-xs font-bold uppercase tracking-[0.16em] text-white">
               COLLECTIONS
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-gray-400">
+            <ul className="flex flex-col gap-2.5 font-inter text-xs text-[#A3A3A3]">
               <li>
                 <Link href="/collections/men" className="hover:text-white transition-colors">
                   Men&apos;s Linen Shirts
@@ -128,7 +133,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/collections/new-arrivals" className="hover:text-white transition-colors">
-                  New Season Arrivals
+                  New Season Drops
                 </Link>
               </li>
             </ul>
@@ -136,46 +141,46 @@ export default function Footer() {
 
           {/* Column 4: About LOOMERA */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="font-geometric text-xs font-bold uppercase tracking-[0.16em] text-white">
               ABOUT LOOMERA
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-gray-400">
+            <ul className="flex flex-col gap-2.5 font-inter text-xs text-[#A3A3A3]">
               <li>
                 <Link href="/#brand-story" className="hover:text-white transition-colors">
-                  Our Brand Story
+                  Brand Manifesto
                 </Link>
               </li>
               <li>
                 <Link href="/guides/linen-care" className="hover:text-white transition-colors">
-                  Fabric Craftsmanship
+                  Loom Craftsmanship
                 </Link>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => showToast("Corporate & wholesale inquiries: care@loomera.com", "info")}
+                  onClick={() => showToast("Guild inquiries: guild@loomera.com", "info")}
                   className="hover:text-white transition-colors text-left cursor-pointer"
                 >
-                  Careers &amp; Guild
+                  Artisan Guilds
                 </button>
               </li>
               <li>
-                <Link href="/campaign/summer" className="hover:text-white transition-colors">
-                  Seasonal Campaigns
+                <Link href="/collections/men" className="hover:text-white transition-colors">
+                  Seasonal Lookbooks
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 5: Contact & Delivery */}
+          {/* Column 5: Contact & Assurance */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              CONTACT &amp; DELIVERY
+            <h4 className="font-geometric text-xs font-bold uppercase tracking-[0.16em] text-white">
+              FULFILMENT
             </h4>
-            <div className="flex flex-col gap-2 text-xs text-gray-400">
+            <div className="flex flex-col gap-2 font-inter text-xs text-[#A3A3A3]">
               <p className="flex items-center gap-2">
                 <Truck className="w-3.5 h-3.5 text-white flex-shrink-0" />
-                <span>Free delivery over {formatInr(SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD_INR)}</span>
+                <span>Complimentary over {formatInr(SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD_INR)}</span>
               </p>
               <p className="flex items-center gap-2">
                 <RefreshCw className="w-3.5 h-3.5 text-white flex-shrink-0" />
@@ -193,13 +198,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Legal */}
-        <div className="mt-12 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+        {/* Bottom Bar: Copyright & Legal Policies */}
+        <div className="mt-12 pt-6 border-t border-[#222222] flex flex-col sm:flex-row items-center justify-between font-inter text-xs text-[#767676] gap-4">
           <p>© 2026 LOOMERA RETAIL LTD. ALL RIGHTS RESERVED.</p>
           <div className="flex flex-wrap items-center gap-6">
             <button
               type="button"
-              onClick={() => showToast("Privacy Policy: LOOMERA does not sell patron data.", "info")}
+              onClick={() => showToast("Privacy Policy: LOOMERA protects patron data.", "info")}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Privacy Policy
@@ -213,7 +218,7 @@ export default function Footer() {
             </button>
             <button
               type="button"
-              onClick={() => showToast("Secure Payment Processing via Razorpay Encrypted Gateway", "info")}
+              onClick={() => showToast("Encrypted 256-bit Razorpay Payment Security", "info")}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Payment Security

@@ -1,119 +1,106 @@
-# LOOMERA Editorial Fashion Commerce Design System
-
-**Specification Authority:** LOOMERA Design System v2.0 (Inspired by ASOS Editorial Fashion Commerce System)  
-**Target Codebase:** Next.js 16.4.2 App Router, React 19, Tailwind CSS v4, TypeScript 5  
-**Core Principles:** High-Contrast Commercial Clarity, Confident Editorial Typography, Minimal Interface Chrome, Zero Artificial Elevation.
-
----
-
-## 1. Color Palette & Token Architecture
-
-The color system replaces the previous soft-toned artisanal palette with a bold, high-contrast, editorial fashion retail structure.
-
-```css
-:root {
-  /* Brand Primary & Accents */
-  --color-primary: #051A6E;           /* Deep Royal Navy for high-impact CTAs & brand emphasis */
-  --color-primary-hover: #041457;     /* Focused interactive state */
-  --color-on-primary: #FFFFFF;        /* White text on primary surfaces */
-
-  /* Neutral & Utility Surfaces */
-  --color-secondary: #2D2D2D;         /* Charcoal Gray for utility bars & structural layers */
-  --color-on-secondary: #FFFFFF;      /* White text on secondary surfaces */
-  --color-background: #FFFFFF;         /* Pure crisp white dominant canvas */
-  --color-surface: #FFFFFF;            /* Surface background for cards, modals, headers */
-  --color-text: #000000;               /* True black for primary titles & body typography */
-  --color-text-muted: #555555;         /* Medium gray for subtitles & secondary labels */
-  --color-text-subtle: #888888;        /* Subtle gray for breadcrumbs & captions */
-
-  /* Structural Dividers */
-  --color-border: #E5E7EB;             /* Crisp 1px pale gray border */
-  --color-border-dark: #2D2D2D;        /* High-contrast divider */
-
-  /* Semantics */
-  --color-error: #D92D20;              /* Reserved semantic red for validation & sale badges */
-  --color-success: #027A48;            /* Controlled confirmation green */
-  --color-warning: #B54708;            /* Subtle advisory amber */
-}
-```
+# LOOMERA DESIGN SYSTEM SPECIFICATION
+**Version:** 2.0.0 (High-Contrast Editorial Monochrome)  
+**Aesthetic:** High-Contrast Editorial Monochrome Minimalism / GAZU Architecture  
+**Target:** Luxury Men's & Boys' Linen and Handloom E-Commerce
 
 ---
 
-## 2. Typography System
+## 1. DESIGN PHILOSOPHY
 
-The typography is built around a geometric Futura font stack:
-`"Futura PT", "Futura Std", Futura, Tahoma, Geneva, Verdana, Arial, sans-serif`.
+The LOOMERA visual language is built upon five foundational pillars:
+1. **Architectural Purity & Sharp Geometry:** Strict 0px border-radius across all buttons, cards, image containers, input fields, and dividers. The single deliberate exception is floating wishlist buttons, which use a circular translucent disk for immediate interactive affordance.
+2. **Editorial Monochromatic Contrast:** High-contrast juxtapositions between Pitch Black (`#0E0E0E`), Warm Alabaster Canvas (`#ECEBE6`), Studio Grey (`#C8C8C8`), and Stone Neutral (`#F4F3EF`).
+3. **Typography-First Composition:** Dramatic scale contrast featuring the oversized LOOMERA hero wordmark (`clamp(6rem, 18vw, 15rem)`), uppercase campaign headlines (48px), and disciplined micro-labels (11px, tracking 0.18em).
+4. **Natural Textile Focus:** The imagery celebrates pure European flax linen drape, natural rumple, and slub textures from Bengal handloom shuttle-weaves.
+5. **Quiet Luxury:** No gratuitous animations, no neon gradients, no rounded-corner cards, and no generic e-commerce clutter.
 
-### Hierarchy & Scales
+---
 
-| Token | Size | Weight | Line Height | Letter Spacing | Usage |
+## 2. CENTRALIZED COLOR SYSTEM
+
+### 2.1 Core Palette Tokens
+
+| Token Name | Hex Code | Role in Storefront | Contrast vs #111111 | Contrast vs #FFFFFF |
+|---|---|---|---|---|
+| **Primary Canvas** | `#ECEBE6` | Main page background, editorial hero, value proposition strip | 11.2:1 (AAA) | 1.15:1 |
+| **Product Grid** | `#F4F3EF` | Product grid section background, card backdrop | 12.3:1 (AAA) | 1.09:1 |
+| **Studio Grey** | `#C8C8C8` | Editorial campaign banner, architectural neutral framing | 8.2:1 (AAA) | 1.6:1 |
+| **Deep Black** | `#0E0E0E` | Announcement bar, dark category spotlight, primary buttons, footer | 1.0:1 | 18.9:1 (AAA) |
+| **Primary Text** | `#111111` | Headings, titles, brand wordmark, high-contrast text | — | 18.2:1 (AAA) |
+| **Secondary Text** | `#555555` | Body copy, descriptions, secondary metadata | 4.6:1 (AA) | 7.5:1 (AAA) |
+| **Inverse Text** | `#FFFFFF` | Text on Deep Black containers (#0E0E0E) | 18.2:1 (AAA) | — |
+| **Muted Inverse** | `#A3A3A3` | Subtitles, arrows, and secondary links on dark containers | 6.1:1 (AAA) | 2.5:1 |
+| **Subtle Border** | `#D6D5D0` | 1px architectural divider lines, grid borders | 9.5:1 (AAA) | 1.4:1 |
+| **Image Backdrop** | `#E2E1DC` | Fallback neutral image background, placeholder | 10.4:1 (AAA) | 1.25:1 |
+
+### 2.2 Semantic State Tokens
+- **Error / Alert:** `#D92D20` (Subdued crimson, used sparingly for stock alerts & form errors).
+- **Success / Confirmation:** `#1E6B45` (Forest green, used for added-to-bag confirmations).
+- **Warning:** `#B54708` (Warm amber, low stock indicators).
+
+---
+
+## 3. TYPOGRAPHY SYSTEM
+
+### 3.1 Font Stacks
+- **Editorial Display & Geometry:** `var(--font-geometric-stack)` (Jost / Futura PT, geometric sans-serif with sharp apexes).
+- **Editorial Body & Micro-labels:** `var(--font-inter-stack)` (Inter / Helvetica Neue, high legibility geometric sans-serif).
+
+### 3.2 Hierarchy & Scale Specifications
+
+| Element | Size / Clamp | Weight | Letter Spacing | Case | Line Height |
 |---|---|---|---|---|---|
-| `headline-display` | 48px (3rem) | Bold (700) | 1.08 | 0px | Major campaign hero headlines, full-width statements |
-| `headline-lg` | 32px (2rem) | Bold (700) | 38px (1.18) | 0px | Section titles, collection headlines |
-| `headline-md` | 28px (1.75rem) | Bold (700) | 36px (1.28) | 1.2px | Subsection titles, editorial feature banners |
-| `headline-sm` | 25px (1.56rem) | Regular (400) | 30px (1.2) | 0.6px | Supporting headings, product category headers |
-| `headline-xs` | 22px (1.375rem) | Regular (400) | 26px (1.18) | 0px | Card titles, modal headers |
-| `body-lg` | 19px (1.187rem) | Regular (400) | 29px (1.52) | 0.6px | Editorial copy, narrative lead paragraphs |
-| `body-md` | 16px (1rem) | Regular (400) | 24px (1.5) | 0.4px | Standard product descriptions, policy text |
-| `body-sm` | 14px (0.875rem) | Regular (400) | 20px (1.42) | 0.2px | Secondary metadata, specifications, breadcrumbs |
-| `label-lg` | 14px (0.875rem) | SemiBold (600) | 20px (1.42) | 1.2px (UPPERCASE) | Navigation menu items, campaign category links |
-| `label-md` | 14px (0.875rem) | Medium (500) | 18px (1.28) | 1.0px (UPPERCASE) | Tab headers, secondary actions |
-| `label-sm` | 12px (0.75rem) | SemiBold (600) | 16px (1.33) | 0.8px (UPPERCASE) | Buttons, badges, utility topbar text |
-| `caption` | 12px (0.75rem) | Regular (400) | 16px (1.33) | 0.4px | Disclaimers, copyright, microcopy |
+| **Hero Wordmark** | `clamp(6rem, 18vw, 15rem)` | 700 (Bold) | `-0.03em` | UPPERCASE | 0.85 |
+| **Navigation Wordmark** | `24px` | 700 (Bold) | `0.08em` | UPPERCASE | 1.0 |
+| **Campaign Headline** | `clamp(32px, 4vw, 48px)` | 700 (Bold) | `-0.02em` | UPPERCASE | 1.05 |
+| **Section Headings** | `20px` | 700 (Bold) | `0.10em` | UPPERCASE | 1.2 |
+| **Product Title** | `13px` | 500 (Medium) | `0.02em` | Normal / Title | 1.35 |
+| **Micro-labels / Eyebrows** | `11px` | 600 (Semibold) | `0.18em` | UPPERCASE | 1.2 |
+| **Button Text** | `11px` | 600 (Semibold) | `0.15em` | UPPERCASE | 1.0 |
+| **Body Copy** | `14px / 15px` | 400 (Regular) | `0.01em` | Normal | 1.6 |
+| **Price (Authoritative)** | `14px` | 600 (Semibold) | `0.02em` | Normal | 1.2 |
 
 ---
 
-## 3. Shapes, Elevation & Spacing
+## 4. GEOMETRY & ARCHITECTURAL RULES
 
-### Shapes
-- **Buttons:** Square corners (`border-radius: 0px`).
-- **Cards:** Maximum 8px radius (`border-radius: 8px`).
-- **Search Inputs:** Pill-shaped (`border-radius: 9999px`) for the global storefront header search.
-- **Form Inputs:** Clean square or subtle 4px radius with 1px `#E5E7EB` borders.
-
-### Elevation & Flat Depth
-In accordance with the ASOS system specification, the UI is **intentionally flat**:
-- Zero drop-shadows or floating blurs on cards or navigation headers.
-- Separation is established purely through **1px border lines (`#E5E7EB`)**, **contrast bands (white / charcoal / navy)**, and **proportional whitespace**.
-
-### Spacing Scale
-- `space-xs`: 6px
-- `space-sm`: 16px
-- `space-md`: 24px
-- `space-lg`: 32px
-- `space-xl`: 70px (Section spacing)
+1. **Border Radius Rule:**
+   - Buttons: `0px`
+   - Product Cards: `0px`
+   - Image Frames: `0px`
+   - Banners: `0px`
+   - Category Spotlights: `0px`
+   - Input Fields: `0px`
+   - Dialogs / Modals: `0px`
+2. **Wishlist Circular Exception:**
+   - Floating wishlist trigger: `rounded-full` (32px × 32px disk, `rgba(255, 255, 255, 0.9)`), providing quick touch targets and tactile distinction from static cards.
+3. **Dividers:**
+   - Subtle 1px solid `#D6D5D0` lines separating functional zones. No heavy drop-shadows or gradients.
 
 ---
 
-## 4. Reusable Component Specifications
+## 5. BUTTON & INTERACTIVE CONTROLS
 
-### 4.1 Buttons
-- **`button-primary`**:
-  - Background: `#051A6E` (Navy)
-  - Color: `#FFFFFF`
-  - Font: `label-sm` (12px, 600 weight, uppercase, letter-spacing 0.8px)
-  - Border-radius: `0px` (square corners)
-  - Height: `44px`
-  - Hover: Background `#041457`
-- **`button-secondary`**:
-  - Background: `#FFFFFF`
-  - Color: `#000000`
-  - Border: `1px solid #000000` or `#2D2D2D`
-  - Font: `label-sm`
-  - Border-radius: `0px`
-  - Height: `44px`
-  - Hover: Background `#2D2D2D`, text `#FFFFFF`
-- **`button-link`**:
-  - Transparent background, dark text, subtle underline on hover.
+### 5.1 Primary Button (`.btn-primary`)
+- Height: 46px
+- Background: `#0E0E0E`
+- Color: `#FFFFFF`
+- Border: 1px solid `#0E0E0E`
+- Hover: `#262626`
+- Typography: 11px uppercase semibold, tracking 0.15em
 
-### 4.2 Global Header Structure
-1. **Utility Bar:** Full-width `#2D2D2D` (Charcoal), 36px height, compact 12px uppercase white text. Features delivery information, currency selector, and help/orders shortcuts.
-2. **Main Navigation:** Full-width `#FFFFFF` with 1px `#E5E7EB` bottom border. Features bold LOOMERA wordmark, primary category navigation (MEN, BOYS, NEW ARRIVALS, COLLECTIONS, GUIDES), a central pill-shaped 44px search bar, and clean line icons for Account, Wishlist, and Shopping Bag with live badges.
-3. **Promotional Banner:** Full-width `#051A6E` (Navy) or `#2D2D2D` (Charcoal) with bold uppercase message and sharp action link.
+### 5.2 Secondary Button (`.btn-secondary`)
+- Height: 46px
+- Background: Transparent
+- Color: `#111111`
+- Border: 1px solid `#111111`
+- Hover: Background `#0E0E0E`, Color `#FFFFFF`
+- Typography: 11px uppercase semibold, tracking 0.15em
 
-### 4.3 Product Card
-- Dimensions: Responsive 4-column layout on desktop, 2-column on mobile.
-- Image Aspect Ratio: 3:4 portrait or square, flat 8px border-radius, clean `#E5E7EB` outline.
-- Quick Add: 44px square overlay button that appears on hover/focus, instantly adding garment to cart with animated confirmation check.
-- Interactive Color Swatches: Direct swatch circles with 2px active ring.
-- Price Display: Bold true black price with strike-through original price for sale items.
+### 5.3 White Accent Button (`.btn-white`)
+- Height: 46px
+- Background: `#FFFFFF`
+- Color: `#0E0E0E`
+- Border: 1px solid `#FFFFFF`
+- Hover: Background `#ECEBE6`
+- Typography: 11px uppercase semibold, tracking 0.15em

@@ -18,6 +18,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import AnnouncementBar from "./AnnouncementBar";
+import { motion, AnimatePresence } from "motion/react";
 
 export function LoomeraWordmark({ className = "" }: { className?: string }) {
   return (
@@ -187,11 +188,16 @@ export default function Header() {
                 )}
               </button>
 
-              {accountDropdownOpen && (
-                <div
-                  className="absolute right-0 top-full mt-2 w-56 bg-[#0E0E0E] text-white border border-[#262626] shadow-2xl py-3 px-2 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  role="menu"
-                >
+              <AnimatePresence>
+                {accountDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute right-0 top-full mt-2 w-56 bg-[#0E0E0E] text-white border border-[#2D2D2D] shadow-2xl py-3 px-2 z-50 rounded-none"
+                    role="menu"
+                  >
                   {user ? (
                     <>
                       <div className="px-3 py-2 border-b border-[#222222] mb-2">
@@ -260,8 +266,9 @@ export default function Header() {
                       </Link>
                     </>
                   )}
-                </div>
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Wishlist */}
@@ -299,84 +306,90 @@ export default function Header() {
       </header>
 
       {/* FULL-SCREEN EDITORIAL NAVIGATION EXPERIENCE */}
-      {editorialMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Full-screen editorial menu"
-          className="fixed inset-0 z-50 bg-[#0E0E0E] text-white flex flex-col justify-between overflow-y-auto animate-in fade-in duration-200"
-        >
-          {/* Top Bar with Close Control */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 flex items-center justify-between border-b border-[#222222]">
-            <Link
-              href="/"
-              onClick={() => setEditorialMenuOpen(false)}
-              className="font-geometric text-2xl font-bold tracking-[0.14em] text-white uppercase focus-luxury"
-            >
-              LOOMERA
-            </Link>
+      <AnimatePresence>
+        {editorialMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full-screen editorial menu"
+            className="fixed inset-0 z-50 bg-[#0E0E0E] text-white flex flex-col justify-between overflow-y-auto"
+          >
+            {/* Top Bar with Close Control */}
+            <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 flex items-center justify-between border-b border-[#222222]">
+              <Link
+                href="/"
+                onClick={() => setEditorialMenuOpen(false)}
+                className="font-geometric text-2xl font-bold tracking-[0.14em] text-white uppercase focus-luxury"
+              >
+                LOOMERA
+              </Link>
 
-            <button
-              ref={menuCloseRef}
-              type="button"
-              onClick={() => setEditorialMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="flex items-center gap-2 p-2 text-white hover:text-[#C8C8C8] transition-colors cursor-pointer focus-luxury"
-            >
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] hidden sm:inline-block">
-                CLOSE [ESC]
-              </span>
-              <X className="w-6 h-6 stroke-[1.5]" />
-            </button>
-          </div>
+              <button
+                ref={menuCloseRef}
+                type="button"
+                onClick={() => setEditorialMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="flex items-center gap-2 p-2 text-white hover:text-[#C8C8C8] transition-colors cursor-pointer focus-luxury"
+              >
+                <span className="text-[11px] font-mono uppercase tracking-[0.2em] hidden sm:inline-block">
+                  CLOSE [ESC]
+                </span>
+                <X className="w-6 h-6 stroke-[1.5]" />
+              </button>
+            </div>
 
-          {/* Center Category Links (Large Scale Editorial Typography) */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-12 flex-1 flex flex-col justify-center">
-            <nav aria-label="Editorial master directory" className="flex flex-col gap-4 sm:gap-6">
-              {fullScreenLinks.map((item, idx) => (
-                <div
-                  key={item.label}
-                  className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-[#222222] hover:border-white transition-colors"
-                >
-                  <Link
-                    href={item.href}
-                    onClick={() => setEditorialMenuOpen(false)}
-                    className="font-geometric text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white group-hover:translate-x-2 transition-transform duration-200 focus-luxury flex items-center gap-4"
+            {/* Center Category Links (Large Scale Editorial Typography) */}
+            <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-12 flex-1 flex flex-col justify-center">
+              <nav aria-label="Editorial master directory" className="flex flex-col gap-4 sm:gap-6">
+                {fullScreenLinks.map((item, idx) => (
+                  <div
+                    key={item.label}
+                    className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-[#222222] hover:border-white transition-colors"
                   >
-                    <span className="text-xs sm:text-sm font-mono text-[#555555] font-normal">
-                      0{idx + 1}
+                    <Link
+                      href={item.href}
+                      onClick={() => setEditorialMenuOpen(false)}
+                      className="font-geometric text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white group-hover:translate-x-2 transition-transform duration-200 focus-luxury flex items-center gap-4"
+                    >
+                      <span className="text-xs sm:text-sm font-mono text-[#555555] font-normal">
+                        0{idx + 1}
+                      </span>
+                      <span>{item.label}</span>
+                    </Link>
+
+                    <span className="text-xs sm:text-sm font-mono uppercase text-[#A3A3A3] mt-1 sm:mt-0 tracking-[0.15em] flex items-center gap-2">
+                      <span>{item.category}</span>
+                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                     </span>
-                    <span>{item.label}</span>
-                  </Link>
-
-                  <span className="text-xs sm:text-sm font-mono uppercase text-[#A3A3A3] mt-1 sm:mt-0 tracking-[0.15em] flex items-center gap-2">
-                    <span>{item.category}</span>
-                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                  </span>
-                </div>
-              ))}
-            </nav>
-          </div>
-
-          {/* Bottom Bar: Editorial Footer Details */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 border-t border-[#222222] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#A3A3A3]">
-            <div className="flex items-center gap-6">
-              <Link href="/orders" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
-                TRACK ORDER
-              </Link>
-              <Link href="/guides/linen-care" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
-                LINEN CARE
-              </Link>
-              <Link href="/checkout" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
-                CHECKOUT
-              </Link>
+                  </div>
+                ))}
+              </nav>
             </div>
-            <div>
-              <span>HIGH-CONTRAST EDITORIAL MONOCHROME &bull; 2026</span>
+
+            {/* Bottom Bar: Editorial Footer Details */}
+            <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-6 border-t border-[#222222] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#A3A3A3]">
+              <div className="flex items-center gap-6">
+                <Link href="/orders" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                  TRACK ORDER
+                </Link>
+                <Link href="/guides/linen-care" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                  LINEN CARE
+                </Link>
+                <Link href="/checkout" onClick={() => setEditorialMenuOpen(false)} className="hover:text-white transition-colors">
+                  CHECKOUT
+                </Link>
+              </div>
+              <div>
+                <span>HIGH-CONTRAST EDITORIAL MONOCHROME &bull; 2026</span>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

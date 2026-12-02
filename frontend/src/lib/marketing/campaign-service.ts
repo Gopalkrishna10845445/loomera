@@ -43,15 +43,133 @@ export async function getActiveCampaigns() {
 
 /**
  * Retrieves a single campaign by unique campaign code (case-insensitive).
+ * Validates input and logs sanitized database errors before rethrowing so
+ * callers can distinguish missing campaigns from database outages.
  */
 export async function getCampaignByCode(code: string) {
-  const clean = code.trim().toUpperCase();
-  const [campaign] = await db
-    .select()
-    .from(marketingCampaigns)
-    .where(eq(marketingCampaigns.code, clean));
+  if (typeof code !== "string") {
+    return null;
+  }
 
-  return campaign || null;
+  const clean = code.trim().toUpperCase();
+  if (!clean) {
+    return null;
+  }
+
+  try {
+    const [campaign] = await db
+      .select()
+      .from(marketingCampaigns)
+      .where(eq(marketingCampaigns.code, clean));
+
+    return campaign || null;
+  } catch (error) {
+    console.error("[LOOMERA Campaign] Database query failed in getCampaignByCode:", {
+      campaignCode: clean,
+      message: error instanceof Error ? error.message : "Unknown database error",
+      code:
+        typeof error === "object" && error !== null && "code" in error
+          ? String((error as { code?: unknown }).code)
+          : undefined,
+    });
+    throw error;
+  }
+}
+
+export interface ValidatedCampaign {
+  id: string;
+  name: string;
+  code: string;
+  headline: string;
+  bannerText: string;
+  ctaText: string;
+  ctaLink: string;
+  startsAt: Date | null;
+  endsAt: Date | null;
+  isActive: boolean;
+}
+
+export type CampaignValidationResult =
+  | { valid: true; campaign: ValidatedCampaign }
+  | { valid: false; reason: "missing" | "invalid" | "inactive" | "expired" };
+
+function toValidDate(value: unknown): Date | null {
+  if (value === null || value === undefined) return null;
+  const date = value instanceof Date ? value : new Date(String(value));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/**
+ * Validates that a campaign database record has all required display fields
+ * and is currently active within its scheduled window.
+ */
+export function validateCampaignRecord(
+  raw: unknown,
+  now: Date = new Date()
+): CampaignValidationResult {
+  if (!raw || typeof raw !== "object") {
+    return { valid: false, reason: "missing" };
+  }
+
+  const rec = raw as Record<string, unknown>;
+
+  const id = typeof rec.id === "string" ? rec.id.trim() : "";
+  const name = typeof rec.name === "string" ? rec.name.trim() : "";
+  const code = typeof rec.code === "string" ? rec.code.trim().toUpperCase() : "";
+  const headline = typeof rec.headline === "string" ? rec.headline.trim() : "";
+  const bannerText = typeof rec.bannerText === "string" ? rec.bannerText.trim() : "";
+  const ctaText =
+    typeof rec.ctaText === "string" && rec.ctaText.trim().length > 0
+      ? rec.ctaText.trim()
+      : "Explore Collection";
+  const rawCtaLink = typeof rec.ctaLink === "string" ? rec.ctaLink.trim() : "";
+  const ctaLink = rawCtaLink.startsWith("/") ? rawCtaLink : "/collections/men";
+
+  if (!id || !name || !code || !headline || !bannerText) {
+    return { valid: false, reason: "invalid" };
+  }
+
+  if (typeof rec.isActive !== "boolean") {
+    return { valid: false, reason: "invalid" };
+  }
+
+  if (!rec.isActive) {
+    return { valid: false, reason: "inactive" };
+  }
+
+  const startsAt = toValidDate(rec.startsAt);
+  const endsAt = toValidDate(rec.endsAt);
+
+  if (rec.startsAt !== undefined && rec.startsAt !== null && !startsAt) {
+    return { valid: false, reason: "invalid" };
+  }
+  if (rec.endsAt !== undefined && rec.endsAt !== null && !endsAt) {
+    return { valid: false, reason: "invalid" };
+  }
+
+  if (startsAt && startsAt.getTime() > now.getTime()) {
+    return { valid: false, reason: "inactive" };
+  }
+
+  if (endsAt && endsAt.getTime() < now.getTime()) {
+    return { valid: false, reason: "expired" };
+  }
+
+  return {
+    valid: true,
+    campaign: {
+      id,
+      name,
+      code,
+      headline,
+      bannerText,
+      ctaText,
+      ctaLink,
+      startsAt,
+      endsAt,
+      isActive: rec.isActive,
+    },
+  };
 }
 
 /**

@@ -3,6 +3,8 @@
  * Validates critical environment settings without leaking secrets in logs.
  */
 
+import { parseAndValidateDatabaseUrl } from "@/db/connection-config";
+
 export interface EnvIssue {
   variable: string;
   severity: "CRITICAL" | "WARNING" | "INFO";
@@ -41,19 +43,24 @@ export function validateEnvironment(): EnvValidationResult {
 
   // 1. Database Connection
   const dbUrl = process.env.DATABASE_URL;
+  const dbParsed = parseAndValidateDatabaseUrl(dbUrl, {
+    isProduction: isProd,
+    forceSsl: process.env.DATABASE_SSL === "true",
+    rejectUnauthorizedEnv: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED,
+  });
   if (!dbUrl) {
     issues.push({
       variable: "DATABASE_URL",
       severity: "CRITICAL",
       message: "Database connection string is required.",
     });
-  } else if (!dbUrl.startsWith("postgres://") && !dbUrl.startsWith("postgresql://")) {
+  } else if (!dbParsed.valid) {
     issues.push({
       variable: "DATABASE_URL",
       severity: "CRITICAL",
-      message: "DATABASE_URL must be a valid PostgreSQL connection URI.",
+      message: dbParsed.error || "DATABASE_URL must be a valid PostgreSQL connection URI.",
     });
-  } else if (isProd && !dbUrl.includes("sslmode=") && process.env.DATABASE_SSL !== "true") {
+  } else if (isProd && !dbParsed.isCloudDb) {
     issues.push({
       variable: "DATABASE_URL",
       severity: "WARNING",

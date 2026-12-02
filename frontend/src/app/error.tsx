@@ -16,50 +16,51 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#264653] flex flex-col justify-between selection:bg-[#2A9D8F]/20">
+    <div className="min-h-screen bg-[#ECEBE6] text-[#111111] flex flex-col justify-between selection:bg-[#0E0E0E] selection:text-white">
       {/* Header */}
-      <header className="border-b border-[#ECEBE4] py-6 px-8 text-center bg-white/50 backdrop-blur-sm">
+      <header className="border-b border-[#D6D5D0] py-5 px-6 sm:px-8 text-center bg-[#ECEBE6]">
         <Link
           href="/"
-          className="font-serif text-2xl font-bold tracking-[0.2em] text-[#264653] uppercase hover:text-[#2A9D8F] transition-colors"
+          className="font-geometric text-2xl font-bold tracking-[0.08em] text-[#111111] uppercase hover:text-[#051A6E] transition-colors"
         >
-          L O O M E R A
+          LOOMERA
         </Link>
-        <p className="text-[10px] tracking-[0.25em] text-[#2A9D8F] uppercase mt-1 font-semibold">
-          Bespoke Men&apos;s &amp; Young Gentleman&apos;s Atelier
+        <p className="font-inter text-[10px] tracking-[0.2em] text-[#555555] uppercase mt-1 font-semibold">
+          European Flax Linen &amp; Heritage Handloom
         </p>
       </header>
 
       {/* Main Error Presentation */}
       <main className="flex-1 flex items-center justify-center px-6 py-16">
-        <div className="max-w-md w-full text-center">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#E76F51]/10 border border-[#E76F51]/20 flex items-center justify-center text-[#E76F51]">
-            <AlertTriangle className="w-8 h-8 stroke-[1.5]" />
+        <div className="max-w-md w-full text-center bg-white border border-[#D6D5D0] p-8 sm:p-10 rounded-none">
+          <div className="w-14 h-14 mx-auto mb-6 rounded-none bg-[#D92D20]/10 border border-[#D92D20]/25 flex items-center justify-center text-[#D92D20]">
+            <AlertTriangle className="w-7 h-7 stroke-[1.5]" />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#E76F51] block mb-2">
+          <span className="font-inter text-[11px] uppercase tracking-[0.18em] font-semibold text-[#D92D20] block mb-2">
             Temporary Interruption
           </span>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#264653] mb-4">
-            An Unexpected Atelier Anomaly
+          <h1 className="font-geometric text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111111] mb-3">
+            Something Went Wrong
           </h1>
 
-          <p className="text-[#474741] text-sm leading-relaxed mb-8">
-            Our sartorial craft engine encountered a momentary pause. Your cart and selections remain securely preserved.
+          <p className="font-inter text-[#555555] text-xs sm:text-sm leading-relaxed mb-8">
+            We encountered a temporary interruption while loading this page. Your shopping bag and saved items remain preserved.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
+              type="button"
               onClick={() => reset()}
-              className="inline-flex items-center justify-center gap-2 bg-[#264653] hover:bg-[#1D353F] text-white px-6 py-3 rounded-none text-xs uppercase tracking-widest font-semibold transition-all shadow-sm cursor-pointer"
+              className="btn-primary w-full sm:w-auto"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              Re-attempt Action
+              Try Again
             </button>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 border border-[#264653]/30 hover:bg-[#264653]/5 text-[#264653] px-6 py-3 rounded-none text-xs uppercase tracking-widest font-semibold transition-all"
+              className="btn-secondary w-full sm:w-auto"
             >
               <Home className="w-3.5 h-3.5" />
               Return to Storefront
@@ -67,16 +68,16 @@ export default function ErrorBoundary({
           </div>
 
           {error.digest && (
-            <p className="mt-8 text-[11px] text-[#8A8A82] font-mono">
-              Incident Diagnostic Reference: {error.digest}
+            <p className="mt-8 text-[11px] text-[#555555] font-mono">
+              Diagnostic Reference: {error.digest}
             </p>
           )}
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#ECEBE4] py-6 px-8 text-center text-xs text-[#8A8A82]">
-        &copy; {new Date().getFullYear()} LOOMERA Atelier. Architectural Handloom Tailoring.
+      <footer className="border-t border-[#D6D5D0] bg-[#0E0E0E] py-6 px-8 text-center font-inter text-xs text-[#A3A3A3]">
+        &copy; {new Date().getFullYear()} LOOMERA. Architectural Linen &amp; Handloom Tailoring.
       </footer>
     </div>
   );

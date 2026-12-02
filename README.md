@@ -76,6 +76,9 @@ loomera/
 │   ├── DEPLOYMENT.md                  # Vercel & Supabase Production Deployment Runbook
 │   ├── ENVIRONMENT.md                 # Environment Variables Matrix & Secret Boundaries
 │   ├── API.md                         # Authoritative REST API Specification (75 Endpoints)
+│   ├── audits/                        # Security, Database, Performance & Production Audits
+│   ├── ui-redesign/                   # Storefront Editorial Redesign, Design Tokens & QA
+│   ├── incidents/                     # Incident Postmortems & Root Cause Investigations
 │   └── phases/                        # Archived Phase 1–10 Engineering & Audit Reports
 ├── frontend/                          # Next.js 16 Full-Stack Application
 │   ├── public/                        # Static assets, logos & photography

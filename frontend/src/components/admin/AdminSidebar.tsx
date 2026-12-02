@@ -3,6 +3,21 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  BrainCircuit,
+  Shirt,
+  Package,
+  ShoppingBag,
+  RotateCcw,
+  Tag,
+  MessageSquare,
+  Users,
+  TrendingUp,
+  Shield,
+  Menu,
+  X,
+} from "lucide-react";
 import { SessionUser } from "@/lib/auth/session";
 
 interface AdminSidebarProps {
@@ -10,17 +25,17 @@ interface AdminSidebarProps {
 }
 
 const navItems = [
-  { href: "/admin", label: "Overview", icon: "📊" },
-  { href: "/admin/intelligence", label: "AI Command Center", icon: "🧠" },
-  { href: "/admin/products", label: "Garment Catalog", icon: "👗" },
-  { href: "/admin/inventory", label: "Inventory & Stock", icon: "📦" },
-  { href: "/admin/orders", label: "Orders & Fulfillment", icon: "🛍️" },
-  { href: "/admin/returns", label: "Returns & Exchanges", icon: "🔄" },
-  { href: "/admin/promotions", label: "Coupons & Campaigns", icon: "🏷️" },
-  { href: "/admin/support", label: "Customer Helpdesk", icon: "💬" },
-  { href: "/admin/customers", label: "Patrons Directory", icon: "👥" },
-  { href: "/admin/analytics", label: "Business Intelligence", icon: "📈" },
-  { href: "/admin/audit-logs", label: "Security & Audit", icon: "🛡️" },
+  { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/intelligence", label: "AI Command Center", icon: BrainCircuit },
+  { href: "/admin/products", label: "Garment Catalog", icon: Shirt },
+  { href: "/admin/inventory", label: "Inventory & Stock", icon: Package },
+  { href: "/admin/orders", label: "Orders & Fulfillment", icon: ShoppingBag },
+  { href: "/admin/returns", label: "Returns & Exchanges", icon: RotateCcw },
+  { href: "/admin/promotions", label: "Coupons & Campaigns", icon: Tag },
+  { href: "/admin/support", label: "Customer Helpdesk", icon: MessageSquare },
+  { href: "/admin/customers", label: "Patrons Directory", icon: Users },
+  { href: "/admin/analytics", label: "Business Intelligence", icon: TrendingUp },
+  { href: "/admin/audit-logs", label: "Security & Audit", icon: Shield },
 ];
 
 export default function AdminSidebar({ user }: AdminSidebarProps) {
@@ -46,10 +61,10 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         </div>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 bg-white/10 border border-white/10 text-white/80 hover:text-white"
+          className="p-2 bg-white/10 border border-white/10 text-white/80 hover:text-white cursor-pointer"
           aria-label="Toggle navigation"
         >
-          {isMobileMenuOpen ? "✕" : "☰"}
+          {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
       </div>
 
@@ -80,19 +95,20 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const active = isCurrent(item.href);
+            const IconComponent = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-all ${
+                className={`flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-colors ${
                   active
                     ? "bg-[#051A6E] text-white shadow-sm"
                     : "text-white/70 hover:text-white hover:bg-white/10"
                 }`}
               >
                 <div className="flex items-center space-x-3">
-                  <span className="text-base">{item.icon}</span>
+                  <IconComponent className="w-4 h-4 stroke-[1.75] shrink-0" />
                   <span>{item.label}</span>
                 </div>
                 {active && (

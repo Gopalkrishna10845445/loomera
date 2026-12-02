@@ -240,9 +240,11 @@ export default function AdminCustomersClient({
             <div className="space-y-6 pt-4 text-xs">
               {/* Role Management (Only for SUPER_ADMIN) */}
               {currentUserRole === "SUPER_ADMIN" && (
-                <div className="bg-purple-50/60 p-4 rounded-xl border border-purple-200/80">
-                  <h3 className="font-semibold text-purple-900 mb-1">Administrative Role Control</h3>
-                  <p className="text-stone-600 mb-3 text-[11px]">
+                <div className="bg-[#F4F3EF] p-4 rounded-none border border-[#D6D5D0]">
+                  <h3 className="font-geometric font-bold text-xs uppercase tracking-wider text-[#111111] mb-1">
+                    Administrative Role Control
+                  </h3>
+                  <p className="text-[#555555] mb-3 text-[11px] font-inter">
                     Super administrators can assign atelier management roles.
                   </p>
                   <div className="flex items-center gap-2">
@@ -251,10 +253,10 @@ export default function AdminCustomersClient({
                         key={r}
                         onClick={() => handleUpdateRole(selectedCustomer.id, r)}
                         disabled={selectedCustomer.role === r || isLoading}
-                        className={`px-3 py-1.5 rounded-md text-[10px] font-mono font-bold transition-all border ${
+                        className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-bold transition-all border cursor-pointer ${
                           selectedCustomer.role === r
-                            ? "bg-[#264653] text-white border-[#264653]"
-                            : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
+                            ? "bg-[#0E0E0E] text-white border-[#0E0E0E]"
+                            : "bg-white text-[#111111] border-[#D6D5D0] hover:bg-[#F4F3EF]"
                         }`}
                       >
                         {r}

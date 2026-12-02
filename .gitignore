@@ -56,6 +56,7 @@ artifacts/
 # 6. LOCAL AGENT SCRATCHPADS & TEST RUNNER CACHES
 # ------------------------------------------------------------------------------
 .agent/
+.agents/
 .playwright-mcp/
 .system_generated/
 *.log

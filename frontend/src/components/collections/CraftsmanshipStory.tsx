@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Feather, Wind, Compass } from "lucide-react";
+import { Feather, Wind, Compass, ArrowDown } from "lucide-react";
 
 export default function CraftsmanshipStory() {
   const craftPillars = [
@@ -27,33 +27,33 @@ export default function CraftsmanshipStory() {
   return (
     <section
       id="craftsmanship-story"
-      className="w-full bg-[#f6f2ea] border-y border-[#e5dfd4] py-14 sm:py-20 my-8 sm:my-12 scroll-mt-24"
+      className="w-full bg-[#ECEBE6] border-y border-[#D6D5D0] py-14 sm:py-20 my-8 sm:my-12 scroll-mt-24 rounded-none"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left Column: Authentic Fabric Imagery */}
           <div className="lg:col-span-5 relative order-2 lg:order-1">
-            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-xl border border-[#ded7cb] bg-[#ede7dc]">
+            <div className="relative w-full aspect-[4/5] rounded-none overflow-hidden border border-[#D6D5D0] bg-[#E2E1DC]">
               <Image
                 src="/assets/reference/fabric_story.jpg"
                 alt="Close-up texture of handloom slub cotton showing organic weave grain"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#264653]/40 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/60 via-transparent to-transparent pointer-events-none" />
 
-              {/* Provenance Badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-xs p-3.5 rounded-xl border border-white/70 shadow-sm flex items-center justify-between">
+              {/* Provenance Bar */}
+              <div className="absolute bottom-0 inset-x-0 bg-[#0E0E0E] text-white p-4 border-t border-[#2D2D2D] flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-sans text-[10px] uppercase tracking-wider text-[#E76F51] font-bold block">
+                  <span className="font-inter text-[10px] uppercase tracking-[0.18em] text-[#A3A3A3] font-semibold block">
                     Heritage Loom Archive
                   </span>
-                  <span className="font-serif text-sm text-[#264653] font-bold">
+                  <span className="font-geometric text-sm uppercase tracking-wider text-white font-bold">
                     Bengal Weaves &bull; 175 GSM Slub
                   </span>
                 </div>
-                <span className="text-[11px] font-sans font-semibold text-[#525547] bg-[#f4f0e7] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-inter font-semibold uppercase tracking-[0.14em] text-white bg-[#051A6E] px-2.5 py-1 rounded-none shrink-0">
                   Pure Cotton
                 </span>
               </div>
@@ -62,19 +62,20 @@ export default function CraftsmanshipStory() {
 
           {/* Right Column: Editorial Craft Story */}
           <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 order-1 lg:order-2">
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-[2px] bg-[#E76F51] inline-block" />
-              <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#E76F51] font-bold">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-[1px] bg-[#051A6E] inline-block" />
+              <span className="font-inter text-[11px] uppercase tracking-[0.18em] text-[#051A6E] font-semibold">
                 CRAFTSMANSHIP &amp; PROVENANCE
               </span>
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-[#264653] font-bold tracking-tight leading-tight">
-              Rooted in the Rhythm <br />
-              <span className="italic font-normal font-serif">of the Wooden Loom</span>
+            <h2 className="font-geometric text-2xl sm:text-4xl lg:text-5xl text-[#111111] font-bold uppercase tracking-tight leading-[1.06]">
+              Rooted in the Rhythm
+              <br />
+              of the Wooden Loom
             </h2>
 
-            <p className="font-sans text-sm sm:text-base text-[#525547] leading-relaxed max-w-2xl">
+            <p className="font-inter text-sm sm:text-base text-[#555555] leading-relaxed max-w-2xl">
               Every LOOMERA handloom garment honors the tactile beauty of natural slub yarns.
               Hand-spun fibers hold micro air pockets that breathe with the wearer, keeping you naturally
               cool in peak summer heat and comfortably temperate when evening settles.
@@ -87,15 +88,15 @@ export default function CraftsmanshipStory() {
                 return (
                   <div
                     key={pillar.title}
-                    className="flex flex-col gap-2 p-4 rounded-xl bg-white/80 border border-[#e5dfd4] shadow-2xs"
+                    className="flex flex-col gap-2.5 p-5 rounded-none bg-white border border-[#D6D5D0]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#E76F51]/10 flex items-center justify-center text-[#E76F51]">
-                      <IconComponent className="w-4 h-4 stroke-[2]" />
+                    <div className="w-8 h-8 rounded-none bg-[#F4F3EF] border border-[#D6D5D0] flex items-center justify-center text-[#051A6E]">
+                      <IconComponent className="w-4 h-4 stroke-[1.75]" />
                     </div>
-                    <h3 className="font-serif text-sm font-bold text-[#264653]">
+                    <h3 className="font-geometric text-xs font-bold uppercase tracking-[0.12em] text-[#111111]">
                       {pillar.title}
                     </h3>
-                    <p className="font-sans text-xs text-[#525547] leading-relaxed">
+                    <p className="font-inter text-xs text-[#555555] leading-relaxed">
                       {pillar.desc}
                     </p>
                   </div>
@@ -107,10 +108,10 @@ export default function CraftsmanshipStory() {
             <div className="pt-2">
               <Link
                 href="#products-grid"
-                className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider font-bold text-[#E76F51] hover:text-[#264653] transition-colors"
+                className="inline-flex items-center gap-2 font-inter text-xs uppercase tracking-[0.15em] font-semibold text-[#111111] hover:text-[#051A6E] border-b border-[#111111] hover:border-[#051A6E] pb-1 transition-colors focus-luxury"
               >
                 <span>Browse Handloom Heritage Silhouettes</span>
-                <span>&darr;</span>
+                <ArrowDown className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

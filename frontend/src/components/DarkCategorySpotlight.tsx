@@ -55,33 +55,35 @@ export default function DarkCategorySpotlight() {
           </span>
         </div>
 
-        {/* 3-Column Spotlight Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {categories.map((cat) => (
+        {/* Responsive Spotlight Grid (1-col Mobile, 2+1 Tablet/Laptop, 3-col Desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6 xl:gap-8">
+          {categories.map((cat, idx) => (
             <Link
               key={cat.id}
               href={cat.href}
-              className="group block bg-[#141414] border border-[#222222] hover:border-[#444444] p-6 transition-all duration-200 cursor-pointer focus-luxury relative"
+              className={`group flex bg-[#141414] border border-[#222222] hover:border-[#051A6E] p-4 sm:p-5 xl:p-6 transition-all duration-300 cursor-pointer focus-luxury relative rounded-none min-w-0 ${
+                idx === 2 ? "md:col-span-2 xl:col-span-1" : ""
+              }`}
             >
-              <div className="flex items-start gap-5">
+              <div className="flex items-stretch gap-4 xl:gap-5 w-full min-w-0">
                 {/* 100px x 130px Editorial Thumbnail */}
-                <div className="relative w-[100px] h-[130px] flex-shrink-0 bg-[#1f1f1f] overflow-hidden border border-[#262626]">
+                <div className="relative w-[88px] sm:w-[96px] xl:w-[100px] min-h-[120px] xl:min-h-[130px] flex-shrink-0 bg-[#1f1f1f] overflow-hidden border border-[#262626] rounded-none self-stretch">
                   <Image
                     src={cat.image}
                     alt={cat.alt}
                     fill
                     sizes="100px"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-300 ease-out"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                 </div>
 
                 {/* Card Editorial Information */}
-                <div className="flex-1 flex flex-col justify-between h-[130px]">
+                <div className="flex-1 min-w-0 flex flex-col justify-between min-h-[120px] xl:min-h-[130px] py-0.5">
                   <div>
                     <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3] block mb-1">
                       {cat.eyebrow}
                     </span>
-                    <h3 className="font-geometric text-xl lg:text-2xl font-bold uppercase tracking-wide text-white group-hover:text-[#ECEBE6] transition-colors">
+                    <h3 className="font-geometric text-lg sm:text-xl xl:text-2xl font-bold uppercase tracking-wide text-white group-hover:text-[#ECEBE6] transition-colors break-words">
                       {cat.title}
                     </h3>
                     <p className="font-inter text-xs text-[#A3A3A3] mt-1.5 line-clamp-2 leading-relaxed">
@@ -90,11 +92,11 @@ export default function DarkCategorySpotlight() {
                   </div>
 
                   {/* Explore Link with Animated Underline */}
-                  <div className="flex items-center gap-2 pt-2">
-                    <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.16em] text-white relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-white group-hover:after:w-full after:transition-all after:duration-200">
+                  <div className="flex items-center gap-2 pt-3">
+                    <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.16em] text-white relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1.5px] after:bg-[#051A6E] group-hover:after:w-full after:transition-all after:duration-300">
                       EXPLORE
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform duration-200" />
+                    <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1.5 transition-transform duration-200" />
                   </div>
                 </div>
               </div>

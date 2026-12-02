@@ -53,7 +53,7 @@ export default function CollectionFilterBar({
     { name: "Olive", color: "#545b45" },
     { name: "Sage", color: "#7d8c75" },
     { name: "Rust", color: "#b85233" },
-    { name: "Teal", color: "#2A9D8F" },
+    { name: "Charcoal", color: "#2D2D2D" },
   ],
   isNewArrivalsPage = false,
   departmentOptions = ["All", "Men", "Boys", "Handloom"],
@@ -70,7 +70,7 @@ export default function CollectionFilterBar({
   );
 
   return (
-    <div id="filter-bar" className="w-full bg-white border-b border-[#E5E7EB] sticky top-18 sm:top-20 z-20 py-3">
+    <div id="filter-bar" className="w-full bg-white border-b border-[#D6D5D0] sticky top-18 sm:top-20 z-20 py-3">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Left: Department Pills (if New Arrivals) + Filter Toggle */}

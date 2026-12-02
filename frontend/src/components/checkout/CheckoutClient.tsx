@@ -247,58 +247,58 @@ export default function CheckoutClient({ user }: { user: CustomerUser }) {
   // --------------------------------------------------------------------------
   if (step === 5 && confirmedOrder) {
     return (
-      <main className="w-full pt-36 pb-space-3xl">
-        <div className="max-w-[800px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
-          <div className="bg-surface-container-low border border-stitch rounded-xs p-8 sm:p-12 shadow-sm text-center">
-            <div className="w-20 h-20 bg-[#2A9D8F]/10 border border-[#2A9D8F]/30 rounded-full flex items-center justify-center text-[#2A9D8F] mx-auto mb-6">
-              <CheckCircle2 className="w-10 h-10" />
+      <main className="w-full pt-28 sm:pt-36 pb-16 bg-[#ECEBE6]">
+        <div className="max-w-[800px] mx-auto px-4 sm:px-8">
+          <div className="bg-white border border-[#D6D5D0] rounded-none p-8 sm:p-12 shadow-sm text-center">
+            <div className="w-16 h-16 bg-[#1E6B45]/10 border border-[#1E6B45]/30 rounded-none flex items-center justify-center text-[#1E6B45] mx-auto mb-6">
+              <CheckCircle2 className="w-8 h-8 stroke-[1.75]" />
             </div>
 
-            <span className="font-label-caps text-xs uppercase text-[#2A9D8F] tracking-widest font-bold">
+            <span className="font-inter text-[11px] uppercase text-[#1E6B45] tracking-[0.18em] font-semibold">
               Dispatch Confirmed &bull; Bespoke Packaging
             </span>
 
-            <h1 className="font-headline-lg text-3xl font-serif text-[#264653] mt-2">
+            <h1 className="font-geometric text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111111] mt-2">
               Thank You for Your Patronage
             </h1>
 
-            <p className="font-body-md text-sm text-[#474741] mt-3 max-w-lg mx-auto leading-relaxed">
-              Your order <strong className="text-[#264653]">{confirmedOrder.orderNumber}</strong> has been
+            <p className="font-inter text-xs sm:text-sm text-[#555555] mt-3 max-w-lg mx-auto leading-relaxed">
+              Your order <strong className="text-[#111111]">{confirmedOrder.orderNumber}</strong> has been
               received by our artisan guild. A detailed dispatch manifest has been transmitted to{" "}
-              <span className="text-[#264653] font-medium">{address.email}</span>.
+              <span className="text-[#111111] font-medium">{address.email}</span>.
             </p>
 
-            <div className="mt-8 p-6 bg-surface border border-stitch rounded-2xs text-left max-w-md mx-auto space-y-3">
-              <div className="flex justify-between text-xs text-[#474741]">
-                <span className="font-label-caps uppercase font-semibold">Order Reference:</span>
-                <span className="font-mono font-bold text-[#264653]">{confirmedOrder.orderNumber}</span>
+            <div className="mt-8 p-6 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none text-left max-w-md mx-auto space-y-3">
+              <div className="flex justify-between text-xs text-[#555555]">
+                <span className="font-inter uppercase tracking-wider font-semibold">Order Reference:</span>
+                <span className="font-mono font-bold text-[#111111]">{confirmedOrder.orderNumber}</span>
               </div>
-              <div className="flex justify-between text-xs text-[#474741]">
-                <span className="font-label-caps uppercase font-semibold">Amount Captured:</span>
-                <span className="font-bold text-[#264653]">{formatInr(confirmedOrder.totalInr)}</span>
+              <div className="flex justify-between text-xs text-[#555555]">
+                <span className="font-inter uppercase tracking-wider font-semibold">Amount Captured:</span>
+                <span className="font-bold text-[#111111]">{formatInr(confirmedOrder.totalInr)}</span>
               </div>
-              <div className="flex justify-between text-xs text-[#474741]">
-                <span className="font-label-caps uppercase font-semibold">Payment Gateway:</span>
-                <span className="text-[#2A9D8F] font-semibold">Razorpay Verified (INR)</span>
+              <div className="flex justify-between text-xs text-[#555555]">
+                <span className="font-inter uppercase tracking-wider font-semibold">Payment Gateway:</span>
+                <span className="text-[#1E6B45] font-semibold">Razorpay Verified (INR)</span>
               </div>
-              <div className="flex justify-between text-xs text-[#474741]">
-                <span className="font-label-caps uppercase font-semibold">Delivery Destination:</span>
-                <span className="text-[#264653] truncate max-w-[200px]">
+              <div className="flex justify-between text-xs text-[#555555]">
+                <span className="font-inter uppercase tracking-wider font-semibold">Delivery Destination:</span>
+                <span className="text-[#111111] truncate max-w-[200px]">
                   {address.city}, {address.state}
                 </span>
               </div>
             </div>
 
             {/* Post-Purchase Referral Share Trigger */}
-            <div className="mt-8 p-6 bg-gradient-to-r from-stone-900 to-stone-950 text-stone-100 rounded-2xs border border-stone-800 text-left max-w-md mx-auto shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C5A880] mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Patron Privilege • Share The Atelier</span>
+            <div className="mt-8 p-6 bg-[#0E0E0E] text-white rounded-none border border-[#2D2D2D] text-left max-w-md mx-auto">
+              <div className="flex items-center gap-2 text-[11px] font-inter uppercase tracking-[0.16em] text-[#A3A3A3] mb-2 font-semibold">
+                <Tag className="w-3.5 h-3.5 text-white" />
+                <span>Patron Privilege &bull; Share The Atelier</span>
               </div>
-              <h4 className="font-serif text-lg text-stone-100 mb-1">
-                Give ₹500, Receive ₹500 In Atelier Credits
+              <h4 className="font-geometric text-lg font-bold uppercase tracking-tight text-white mb-1">
+                Give ₹500, Receive ₹500 In Credits
               </h4>
-              <p className="text-xs text-stone-300 font-light leading-relaxed mb-4">
+              <p className="font-inter text-xs text-[#A3A3A3] leading-relaxed mb-4">
                 Invite a fellow connoisseur to LOOMERA. They enjoy ₹500 off their first tailoring order, and you receive ₹500 loyalty credits upon dispatch.
               </p>
               <button
@@ -312,7 +312,7 @@ export default function CheckoutClient({ user }: { user: CustomerUser }) {
                     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, "_blank");
                   }
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xs bg-[#C5A880] text-stone-950 text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#b5976f] transition-colors cursor-pointer"
+                className="btn-white w-full"
               >
                 <span>Share Invitation via WhatsApp</span>
               </button>
@@ -321,14 +321,14 @@ export default function CheckoutClient({ user }: { user: CustomerUser }) {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href={`/orders/${confirmedOrder.orderId}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#264653] hover:bg-[#2A9D8F] text-white text-xs font-semibold uppercase tracking-widest rounded-2xs transition-all shadow-xs focus-luxury"
+                className="btn-primary w-full sm:w-auto focus-luxury"
               >
                 <span>Track Order Manifest</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/collections/men"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-surface hover:bg-white text-[#264653] border border-stitch text-xs font-semibold uppercase tracking-widest rounded-2xs transition-all shadow-xs focus-luxury"
+                className="btn-secondary w-full sm:w-auto focus-luxury"
               >
                 <span>Continue Exploring Atelier</span>
               </Link>

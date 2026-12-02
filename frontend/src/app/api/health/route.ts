@@ -16,7 +16,13 @@ export async function GET() {
     dbStatus = "connected";
   } catch (error) {
     dbStatus = "disconnected";
-    console.error("Health check database probe failed:", error);
+    console.error("Health check database probe failed:", {
+      message: error instanceof Error ? error.message : "Unknown database error",
+      code:
+        typeof error === "object" && error !== null && "code" in error
+          ? String((error as { code?: unknown }).code)
+          : undefined,
+    });
   }
 
   const isHealthy = dbStatus === "connected";

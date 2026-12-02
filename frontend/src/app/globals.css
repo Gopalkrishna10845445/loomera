@@ -9,6 +9,8 @@
   --product-grid-bg: #F4F3EF;         /* Product Grid / Stone Neutral */
   --studio-grey: #C8C8C8;             /* Studio Grey / Campaign Neutral */
   --deep-black: #0E0E0E;              /* Deep Pitch Black / Banners & Accents */
+  --color-brand-navy: #051A6E;        /* Heritage Brand Navy / Primary Accent */
+  --color-brand-charcoal: #2D2D2D;    /* Studio Charcoal / Refined Dark Neutral */
   --primary-text: #111111;            /* Primary Text / High-Contrast Editorial */
   --secondary-text: #555555;          /* Secondary Muted Copy */
   --inverse-text: #FFFFFF;            /* Pure White Inverse */
@@ -78,6 +80,8 @@
   --color-product-grid: var(--product-grid-bg);
   --color-studio-grey: var(--studio-grey);
   --color-deep-black: var(--deep-black);
+  --color-brand-navy: var(--color-brand-navy);
+  --color-brand-charcoal: var(--color-brand-charcoal);
   --color-primary-text: var(--primary-text);
   --color-secondary-text: var(--secondary-text);
   --color-inverse-text: var(--inverse-text);
@@ -92,6 +96,7 @@
 
   --font-inter: var(--font-inter-stack);
   --font-futura: var(--font-geometric-stack);
+  --font-geometric: var(--font-geometric-stack);
   --font-sans: var(--font-inter-stack);
 }
 
@@ -318,6 +323,32 @@
   color: var(--deep-black);
 }
 
+.btn-navy {
+  background-color: var(--color-brand-navy);
+  color: var(--inverse-text);
+  border: 1px solid var(--color-brand-navy);
+  font-family: var(--font-inter-stack);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 0px;
+  padding: 0 24px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.btn-navy:hover {
+  background-color: #041352;
+  border-color: #041352;
+  color: var(--inverse-text);
+}
+
 /* Architectural Dividers */
 .border-subtle {
   border-color: var(--subtle-border);
@@ -328,7 +359,7 @@
   outline: none;
 }
 .focus-luxury:focus-visible {
-  outline: 1.5px solid var(--deep-black);
+  outline: 2px solid var(--color-brand-navy);
   outline-offset: 2px;
 }
 

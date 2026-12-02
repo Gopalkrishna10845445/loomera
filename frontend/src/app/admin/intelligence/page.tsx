@@ -1,6 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import {
+  AlertTriangle,
+  BarChart3,
+  MessageSquare,
+  TrendingUp,
+  Package,
+  Users,
+  IndianRupee,
+  ShieldAlert,
+  Tag,
+  FileText,
+  CheckSquare,
+  Zap,
+  Download,
+} from "lucide-react";
 import { formatInr } from "@/lib/currency";
 import type { BusinessOverviewData } from "@/lib/intelligence/financial-metrics";
 import type { DemandForecastResult } from "@/lib/intelligence/demand-forecasting";
@@ -270,13 +285,13 @@ export default function AdminIntelligenceCommandCenter() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 text-stone-600">
-        <div className="w-12 h-12 border-4 border-[#2A9D8F]/30 border-t-[#2A9D8F] rounded-full animate-spin mb-4" />
-        <h2 className="text-xl font-serif text-[#264653] font-semibold">
-          Synthesizing Atelier Intelligence...
+      <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 text-[#555555]">
+        <div className="w-10 h-10 border-2 border-[#D6D5D0] border-t-[#051A6E] rounded-full animate-spin mb-4" />
+        <h2 className="text-xl font-geometric uppercase tracking-tight text-[#111111] font-bold">
+          Loading Atelier Intelligence
         </h2>
-        <p className="text-xs text-stone-500 mt-1">
-          Aggregating time-series demand models, effective inventory locks & RFM churn radar.
+        <p className="text-xs text-[#555555] mt-1 font-inter">
+          Aggregating time-series demand models, effective inventory locks &amp; RFM churn radar.
         </p>
       </div>
     );
@@ -284,13 +299,13 @@ export default function AdminIntelligenceCommandCenter() {
 
   if (error) {
     return (
-      <div className="p-8 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 text-center max-w-xl mx-auto my-12">
-        <span className="text-3xl block mb-2">⚠️</span>
-        <h3 className="font-serif font-bold text-lg mb-1">Intelligence Pipeline Error</h3>
-        <p className="text-sm">{error}</p>
+      <div className="p-8 bg-white border border-[#D92D20]/30 rounded-none text-[#111111] text-center max-w-xl mx-auto my-12">
+        <AlertTriangle className="w-8 h-8 text-[#D92D20] mx-auto mb-3 stroke-[1.5]" />
+        <h3 className="font-geometric font-bold uppercase text-lg mb-1">Intelligence Pipeline Error</h3>
+        <p className="text-sm text-[#555555]">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-4 px-4 py-2 bg-rose-600 text-white rounded-lg text-xs font-semibold hover:bg-rose-700"
+          className="mt-4 px-5 py-2.5 bg-[#0E0E0E] text-white rounded-none text-xs font-semibold uppercase tracking-wider hover:bg-[#262626] cursor-pointer"
         >
           Retry Connection
         </button>
@@ -303,23 +318,22 @@ export default function AdminIntelligenceCommandCenter() {
 
   return (
     <div className="space-y-6">
-      {/* Atelier Luxury Header */}
-      <div className="bg-[#1A333B] text-[#FAF8F5] p-6 rounded-2xl border border-white/10 shadow-lg relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-[#2A9D8F]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Atelier Monochrome Header */}
+      <div className="bg-[#0E0E0E] text-white p-6 rounded-none border border-[#2D2D2D] relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-xs uppercase tracking-widest px-2.5 py-0.5 rounded font-mono font-bold bg-[#E76F51]/20 text-[#E76F51] border border-[#E76F51]/30">
+              <span className="text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-none font-mono font-bold bg-[#051A6E] text-white">
                 Phase 10 Autonomous BI
               </span>
-              <span className="text-xs text-stone-300 font-sans">
-                Predictive Operations & Decision Support
+              <span className="text-xs text-[#A3A3A3] font-sans">
+                Predictive Operations &amp; Decision Support
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white mt-1">
+            <h1 className="text-2xl sm:text-3xl font-geometric font-bold uppercase tracking-tight text-white mt-1">
               AI Business Command Center
             </h1>
-            <p className="text-xs sm:text-sm text-[#FAF8F5]/70 max-w-2xl mt-1">
+            <p className="text-xs sm:text-sm text-[#A3A3A3] max-w-2xl mt-1">
               Real-time operational monitoring, grounded demand forecasting, effective inventory runout
               projections, and approval-governed business recommendations.
             </p>
@@ -328,47 +342,52 @@ export default function AdminIntelligenceCommandCenter() {
           <div className="flex items-center space-x-2">
             <button
               onClick={() => handleGenerateReport("DAILY")}
-              className="px-3.5 py-2 rounded-lg bg-[#2A9D8F] text-white text-xs font-semibold hover:bg-[#238276] transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none bg-[#051A6E] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#041352] transition-colors cursor-pointer"
             >
-              ⚡ Run Daily Audit
+              <Zap className="w-3.5 h-3.5" />
+              <span>Run Daily Audit</span>
             </button>
             <a
               href="/api/admin/intelligence/reports?format=csv&type=DAILY"
               download
-              className="px-3.5 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition-colors border border-white/10"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none bg-white/10 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white/20 transition-colors border border-white/15"
             >
-              📥 Export CSV
+              <Download className="w-3.5 h-3.5" />
+              <span>Export CSV</span>
             </a>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto pt-6 mt-6 border-t border-white/10 no-scrollbar text-xs font-medium">
+        <div className="flex items-center space-x-1.5 overflow-x-auto pt-6 mt-6 border-t border-white/15 no-scrollbar text-xs font-medium">
           {[
-            { id: "overview" as const, label: "Executive Overview", icon: "📊" },
-            { id: "analyst" as const, label: "AI Business Analyst", icon: "💬" },
-            { id: "forecast" as const, label: "Demand Forecast", icon: "📈" },
-            { id: "inventory" as const, label: "Inventory Intelligence", icon: "📦" },
-            { id: "churn" as const, label: "Customer Churn Radar", icon: "👥" },
-            { id: "profitability" as const, label: "Unit Economics & Margins", icon: "💰" },
-            { id: "anomalies" as const, label: "Operational Anomalies", icon: "🚨" },
-            { id: "marketing" as const, label: "Marketing Attribution", icon: "🏷️" },
-            { id: "reports" as const, label: "Scheduled Reports", icon: "📄" },
-            { id: "recommendations" as const, label: "Action Recommendations", icon: "✨" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all flex items-center space-x-1.5 ${
-                activeTab === tab.id
-                  ? "bg-[#264653] text-white border border-[#2A9D8F]/50 shadow-sm"
-                  : "text-stone-300 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <span>{tab.icon}</span>
-              <span>{tab.label}</span>
-            </button>
-          ))}
+            { id: "overview" as const, label: "Executive Overview", icon: BarChart3 },
+            { id: "analyst" as const, label: "AI Business Analyst", icon: MessageSquare },
+            { id: "forecast" as const, label: "Demand Forecast", icon: TrendingUp },
+            { id: "inventory" as const, label: "Inventory Intelligence", icon: Package },
+            { id: "churn" as const, label: "Customer Churn Radar", icon: Users },
+            { id: "profitability" as const, label: "Unit Economics & Margins", icon: IndianRupee },
+            { id: "anomalies" as const, label: "Operational Anomalies", icon: ShieldAlert },
+            { id: "marketing" as const, label: "Marketing Attribution", icon: Tag },
+            { id: "reports" as const, label: "Scheduled Reports", icon: FileText },
+            { id: "recommendations" as const, label: "Action Recommendations", icon: CheckSquare },
+          ].map((tab) => {
+            const TabIcon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3 py-2 rounded-none whitespace-nowrap transition-colors flex items-center space-x-1.5 cursor-pointer ${
+                  activeTab === tab.id
+                    ? "bg-[#051A6E] text-white"
+                    : "text-[#A3A3A3] hover:text-white hover:bg-white/10"
+                }`}
+              >
+                <TabIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -379,71 +398,71 @@ export default function AdminIntelligenceCommandCenter() {
         <div className="space-y-6">
           {/* Top Metric Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-stone-500">
+            <div className="p-5 rounded-none bg-white border border-[#D6D5D0]">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#555555]">
                 Gross Merchandise Value
               </span>
-              <div className="text-2xl font-serif font-bold text-[#264653] mt-1">
+              <div className="text-2xl font-geometric font-bold text-[#111111] mt-1">
                 {formatInr(bo?.grossMerchandiseValueInr || 0)}
               </div>
-              <div className="text-xs text-stone-500 mt-1 flex items-center justify-between">
+              <div className="text-xs text-[#555555] mt-1 flex items-center justify-between">
                 <span>{bo?.totalOrders || 0} Total Orders</span>
-                <span className="text-emerald-700 font-semibold">{bo?.paidOrders || 0} Paid</span>
+                <span className="text-[#1E6B45] font-semibold">{bo?.paidOrders || 0} Paid</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-stone-500">
+            <div className="p-5 rounded-none bg-white border border-[#D6D5D0]">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#555555]">
                 Net Settled Revenue
               </span>
-              <div className="text-2xl font-serif font-bold text-[#2A9D8F] mt-1">
+              <div className="text-2xl font-geometric font-bold text-[#051A6E] mt-1">
                 {formatInr(bo?.netRevenueInr || 0)}
               </div>
-              <div className="text-xs text-stone-500 mt-1 flex items-center justify-between">
+              <div className="text-xs text-[#555555] mt-1 flex items-center justify-between">
                 <span>Refunded: {formatInr(bo?.refundedAmountInr || 0)}</span>
-                <span className="text-stone-600">{bo?.refundRatePercent}% Rate</span>
+                <span className="text-[#555555]">{bo?.refundRatePercent}% Rate</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-stone-500">
+            <div className="p-5 rounded-none bg-white border border-[#D6D5D0]">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#555555]">
                 Average Order Value (AOV)
               </span>
-              <div className="text-2xl font-serif font-bold text-stone-900 mt-1">
+              <div className="text-2xl font-geometric font-bold text-[#111111] mt-1">
                 {formatInr(bo?.averageOrderValueInr || 0)}
               </div>
-              <div className="text-xs text-stone-500 mt-1 flex items-center justify-between">
+              <div className="text-xs text-[#555555] mt-1 flex items-center justify-between">
                 <span>Repeat Rate: {bo?.repeatPurchaseRatePercent}%</span>
-                <span className="text-stone-600">{bo?.returningCustomers} Patrons</span>
+                <span className="text-[#555555]">{bo?.returningCustomers} Patrons</span>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-stone-500">
+            <div className="p-5 rounded-none bg-white border border-[#D6D5D0]">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#555555]">
                 Catalog Inventory Valuation
               </span>
-              <div className="text-2xl font-serif font-bold text-[#E76F51] mt-1">
+              <div className="text-2xl font-geometric font-bold text-[#111111] mt-1">
                 {formatInr(bo?.totalInventoryValuationInr || 0)}
               </div>
-              <div className="text-xs text-stone-500 mt-1 flex items-center justify-between">
+              <div className="text-xs text-[#555555] mt-1 flex items-center justify-between">
                 <span>{bo?.totalInventoryUnits} Units On-Hand</span>
-                <span className="text-rose-600 font-semibold">{bo?.lowStockVariantCount} Low Stock</span>
+                <span className="text-[#D92D20] font-semibold">{bo?.lowStockVariantCount} Low Stock</span>
               </div>
             </div>
           </div>
 
           {/* Predictive Overview Banner */}
-          <div className="bg-gradient-to-r from-[#264653] to-[#1E353F] text-white p-6 rounded-2xl shadow-md border border-white/10">
+          <div className="bg-[#2D2D2D] text-white p-6 rounded-none border border-[#111111]">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-2 py-0.5 rounded-none bg-[#051A6E] text-white">
                   Anticipatory Intelligence Pulse
                 </span>
-                <h3 className="text-lg font-serif font-bold mt-1.5">
+                <h3 className="text-lg font-geometric uppercase font-bold mt-2">
                   30-Day Demand Projection: {po?.forecastSummary?.storewide30dUnits} Garments (Est.{" "}
                   {formatInr(po?.forecastSummary?.storewide30dRevenueInr || 0)})
                 </h3>
-                <p className="text-xs text-stone-300 mt-1">
+                <p className="text-xs text-[#A3A3A3] mt-1">
                   Confidence level: {po?.forecastSummary?.confidenceLevel} based on recent velocity.
                   Identified {po?.inventoryRisks?.criticalStockouts} stockouts and {po?.churnRisks?.imminentChurnCount} high-risk patron dormancy signals.
                 </p>

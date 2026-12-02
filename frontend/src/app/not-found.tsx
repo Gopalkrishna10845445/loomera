@@ -3,49 +3,49 @@ import { ArrowLeft, Compass } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#264653] flex flex-col justify-between selection:bg-[#2A9D8F]/20">
-      {/* Atelier Minimal Header */}
-      <header className="border-b border-[#ECEBE4] py-6 px-8 text-center bg-white/50 backdrop-blur-sm">
+    <div className="min-h-screen bg-[#ECEBE6] text-[#111111] flex flex-col justify-between selection:bg-[#0E0E0E] selection:text-white">
+      {/* Editorial Header */}
+      <header className="border-b border-[#D6D5D0] py-5 px-6 sm:px-8 text-center bg-[#ECEBE6]">
         <Link
           href="/"
-          className="font-serif text-2xl font-bold tracking-[0.2em] text-[#264653] uppercase hover:text-[#2A9D8F] transition-colors"
+          className="font-geometric text-2xl font-bold tracking-[0.08em] text-[#111111] uppercase hover:text-[#051A6E] transition-colors"
         >
-          L O O M E R A
+          LOOMERA
         </Link>
-        <p className="text-[10px] tracking-[0.25em] text-[#2A9D8F] uppercase mt-1 font-semibold">
-          Bespoke Men&apos;s &amp; Young Gentleman&apos;s Atelier
+        <p className="font-inter text-[10px] tracking-[0.2em] text-[#555555] uppercase mt-1 font-semibold">
+          European Flax Linen &amp; Heritage Handloom
         </p>
       </header>
 
       {/* Main 404 Visual Content */}
       <main className="flex-1 flex items-center justify-center px-6 py-16">
-        <div className="max-w-md w-full text-center">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#264653]/5 border border-[#264653]/15 flex items-center justify-center text-[#264653]">
-            <Compass className="w-8 h-8 stroke-[1.5]" />
+        <div className="max-w-md w-full text-center bg-white border border-[#D6D5D0] p-8 sm:p-10 rounded-none">
+          <div className="w-14 h-14 mx-auto mb-6 rounded-none bg-[#F4F3EF] border border-[#D6D5D0] flex items-center justify-center text-[#051A6E]">
+            <Compass className="w-7 h-7 stroke-[1.5]" />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#2A9D8F] block mb-2">
-            Error 404 &bull; Uncharted Route
+          <span className="font-inter text-[11px] uppercase tracking-[0.18em] font-semibold text-[#051A6E] block mb-2">
+            Error 404 &bull; Page Not Found
           </span>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#264653] mb-4">
-            Piece Not Found in the Atelier
+          <h1 className="font-geometric text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111111] mb-3">
+            Piece Not Found
           </h1>
 
-          <p className="text-[#474741] text-sm leading-relaxed mb-8">
-            The sartorial piece or archive volume you are seeking has either been retired, renamed, or temporarily tucked away in our textile storehouse.
+          <p className="font-inter text-[#555555] text-xs sm:text-sm leading-relaxed mb-8">
+            The garment or archive page you requested has moved, expired, or is no longer available in our collection.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/collections"
-              className="inline-flex items-center justify-center gap-2 bg-[#264653] hover:bg-[#1D353F] text-white px-6 py-3 rounded-none text-xs uppercase tracking-widest font-semibold transition-all shadow-sm"
+              href="/collections/men"
+              className="btn-primary w-full sm:w-auto"
             >
               Browse Collections
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 border border-[#264653]/30 hover:bg-[#264653]/5 text-[#264653] px-6 py-3 rounded-none text-xs uppercase tracking-widest font-semibold transition-all"
+              className="btn-secondary w-full sm:w-auto"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Return Home
@@ -54,9 +54,9 @@ export default function NotFound() {
         </div>
       </main>
 
-      {/* Atelier Footer */}
-      <footer className="border-t border-[#ECEBE4] py-6 px-8 text-center text-xs text-[#8A8A82]">
-        &copy; {new Date().getFullYear()} LOOMERA Atelier. Architectural Handloom Tailoring.
+      {/* Footer */}
+      <footer className="border-t border-[#D6D5D0] bg-[#0E0E0E] py-6 px-8 text-center font-inter text-xs text-[#A3A3A3]">
+        &copy; {new Date().getFullYear()} LOOMERA. Architectural Linen &amp; Handloom Tailoring.
       </footer>
     </div>
   );

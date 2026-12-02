@@ -10,29 +10,29 @@ interface EmptyStateProps {
 
 export default function EmptyState({ categoryName, onReset }: EmptyStateProps) {
   return (
-    <div className="py-20 sm:py-28 px-4 text-center flex flex-col items-center justify-center gap-4 bg-white rounded-2xl border border-[#ece7de] shadow-2xs my-6">
-      <div className="w-12 h-12 rounded-full bg-[#f4f0e7] flex items-center justify-center text-[#2A9D8F]">
-        <Sparkles className="w-6 h-6 stroke-[1.75]" />
+    <div className="py-20 sm:py-28 px-4 text-center flex flex-col items-center justify-center gap-4 bg-white rounded-none border border-[#D6D5D0] my-6">
+      <div className="w-12 h-12 rounded-none bg-[#ECEBE6] flex items-center justify-center text-[#051A6E] border border-[#D6D5D0]">
+        <Sparkles className="w-5 h-5 stroke-[1.5]" />
       </div>
 
-      <div className="flex flex-col gap-1 max-w-md">
-        <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#264653]">
-          No styles match this release
+      <div className="flex flex-col gap-1.5 max-w-md">
+        <h3 className="font-geometric text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#111111]">
+          No styles match this edit
         </h3>
-        <p className="font-sans text-xs sm:text-sm text-[#6c7062] leading-relaxed">
+        <p className="font-inter text-xs sm:text-sm text-[#555555] leading-relaxed">
           {categoryName
-            ? `We do not currently have items in "${categoryName}". Our atelier releases small, considered batches.`
-            : "No items match your active filters. Try adjusting your selections or clear filters to view all available pieces."}
+            ? `We do not currently have items in "${categoryName}". Our atelier crafts small, considered artisanal batches.`
+            : "No garments match your active filters. Try adjusting your selections or reset filters to browse the complete edit."}
         </p>
       </div>
 
       <button
         type="button"
         onClick={onReset}
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#264653] hover:bg-[#2A9D8F] text-white font-sans text-xs uppercase tracking-wider font-semibold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 focus-luxury"
+        className="btn-primary mt-2 inline-flex items-center gap-2 cursor-pointer focus-luxury"
       >
         <RotateCcw className="w-3.5 h-3.5" />
-        <span>View All Available Styles</span>
+        <span>VIEW ALL AVAILABLE STYLES</span>
       </button>
     </div>
   );

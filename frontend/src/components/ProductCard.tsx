@@ -142,16 +142,16 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             {product.title}
           </Link>
 
-          {/* Size Quick-Selection Chips */}
+          {/* Size Quick-Selection Chips with Touch-Optimized Hit Areas */}
           {product.sizes && product.sizes.length > 0 && (
-            <div className="flex items-center gap-1 pt-1 overflow-x-auto pb-0.5" role="group" aria-label="Available sizes">
+            <div className="flex items-center gap-1.5 pt-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Available sizes">
               {product.sizes.slice(0, 5).map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={(e) => handleSizeClick(e, size)}
                   aria-label={`Select size ${size}`}
-                  className={`min-w-[24px] h-[22px] px-1 text-[10px] font-mono uppercase tracking-wider border rounded-none cursor-pointer transition-colors ${
+                  className={`min-w-[32px] h-[28px] px-2 text-[11px] font-mono uppercase tracking-wider border rounded-none cursor-pointer transition-colors flex items-center justify-center focus-luxury ${
                     selectedSize === size
                       ? "bg-[#0E0E0E] text-white border-[#0E0E0E]"
                       : "bg-[#F4F3EF] text-[#555555] border-[#D6D5D0] hover:border-[#111111] hover:text-[#111111]"

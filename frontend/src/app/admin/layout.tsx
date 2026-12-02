@@ -1,6 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { ShieldAlert } from "lucide-react";
 import { getSessionTokenFromCookies } from "@/lib/auth/cookies";
 import { validateSession } from "@/lib/auth/session";
 import AdminSidebar from "@/components/admin/AdminSidebar";
@@ -25,9 +26,9 @@ export default async function AdminLayout({
   if (user.role !== "ADMIN" && user.role !== "SUPER_ADMIN") {
     return (
       <main className="min-h-screen bg-[#F9FAFB] flex items-center justify-center p-6 text-center">
-        <div className="max-w-md p-8 bg-white border border-[#E5E7EB] rounded-lg shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-2xl mx-auto mb-4 border border-red-200">
-            🛡️
+        <div className="max-w-md p-8 bg-white border border-[#D6D5D0] rounded-none shadow-sm">
+          <div className="w-14 h-14 rounded-none bg-[#D92D20]/10 text-[#D92D20] flex items-center justify-center mx-auto mb-4 border border-[#D92D20]/25">
+            <ShieldAlert className="w-7 h-7 stroke-[1.5]" />
           </div>
           <h1 className="text-2xl font-sans font-bold text-black uppercase tracking-tight mb-2">
             Administrative Access Denied

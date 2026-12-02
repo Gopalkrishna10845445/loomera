@@ -17,31 +17,36 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="bg-[#FAF8F5] text-[#264653] font-sans min-h-screen flex items-center justify-center p-6">
-        <div className="max-w-md w-full text-center">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#E76F51]/10 border border-[#E76F51]/20 flex items-center justify-center text-[#E76F51]">
-            <AlertCircle className="w-8 h-8 stroke-[1.5]" />
+      <body className="bg-[#ECEBE6] text-[#111111] font-sans min-h-screen flex items-center justify-center p-6">
+        <div className="max-w-md w-full text-center bg-white border border-[#D6D5D0] p-8 sm:p-10 rounded-none">
+          <div className="w-14 h-14 mx-auto mb-6 rounded-none bg-[#D92D20]/10 border border-[#D92D20]/25 flex items-center justify-center text-[#D92D20]">
+            <AlertCircle className="w-7 h-7 stroke-[1.5]" />
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-[#264653] mb-3">
-            LOOMERA System Pause
+          <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#051A6E] block mb-2">
+            LOOMERA
+          </span>
+
+          <h1 className="text-2xl font-bold uppercase tracking-tight text-[#111111] mb-3">
+            Service Interruption
           </h1>
 
-          <p className="text-sm text-[#474741] mb-6 leading-relaxed">
-            A critical application error occurred. We apologize for the inconvenience and are working to restore normal atelier services.
+          <p className="text-sm text-[#555555] mb-6 leading-relaxed">
+            A critical application error occurred. Please reload the page or return to the storefront.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
+              type="button"
               onClick={() => reset()}
-              className="inline-flex items-center justify-center gap-2 bg-[#264653] text-white px-6 py-3 text-xs uppercase tracking-widest font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#0E0E0E] hover:bg-[#262626] text-white px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer rounded-none"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              Reload Atelier
+              Reload Page
             </button>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 border border-[#264653]/30 text-[#264653] px-6 py-3 text-xs uppercase tracking-widest font-semibold"
+              className="inline-flex items-center justify-center gap-2 border border-[#111111] text-[#111111] hover:bg-[#0E0E0E] hover:text-white px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold rounded-none transition-colors"
             >
               Storefront
             </Link>

@@ -61,7 +61,13 @@ export async function GET(request: NextRequest) {
       }
     );
   } catch (error) {
-    console.error("API /api/products error:", error);
+    console.error("API /api/products error:", {
+      message: error instanceof Error ? error.message : "Unknown database error",
+      code:
+        typeof error === "object" && error !== null && "code" in error
+          ? String((error as { code?: unknown }).code)
+          : undefined,
+    });
     return NextResponse.json(
       {
         success: false,

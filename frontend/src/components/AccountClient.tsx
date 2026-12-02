@@ -303,28 +303,28 @@ function AccountContent({ user }: { user: AccountUser }) {
   };
 
   return (
-    <main className="w-full py-8 sm:py-12">
-      <div className="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+    <main className="w-full py-8 sm:py-12 bg-[#ECEBE6] flex-1">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 font-label-caps text-[10px] uppercase text-[#474741] mb-space-md">
-          <Link href="/" className="hover:text-[#264653] transition-colors">
-            Atelier
+        <div className="flex items-center gap-2 font-inter text-[10px] uppercase tracking-[0.16em] text-[#555555] mb-4">
+          <Link href="/" className="hover:text-[#111111] transition-colors">
+            Home
           </Link>
           <span>/</span>
-          <span className="text-[#264653] font-bold">Customer Concierge</span>
+          <span className="text-[#111111] font-semibold">Account</span>
         </div>
 
         {/* Member Header */}
-        <div className="border-b border-stitch pb-space-lg mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="border-b border-[#D6D5D0] pb-6 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="font-label-caps text-xs text-[#2A9D8F] uppercase tracking-widest font-bold">
+            <span className="font-inter text-[11px] text-[#051A6E] uppercase tracking-[0.18em] font-semibold">
               Member Archive
             </span>
-            <h1 className="font-headline-lg text-2xl sm:text-3xl font-serif text-[#264653] mt-1">
-              ATELIER CONCIERGE &bull; {user.fullName}
+            <h1 className="font-geometric text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111111] mt-1">
+              ACCOUNT &bull; {user.fullName}
             </h1>
-            <p className="font-body-md text-xs sm:text-sm text-[#474741] mt-1">
-              Bespoke sizing, order dispatches, returns, and atelier loyalty privileges.
+            <p className="font-inter text-xs sm:text-sm text-[#555555] mt-1">
+              Bespoke sizing, order dispatches, returns, and loyalty privileges.
             </p>
           </div>
 
@@ -332,22 +332,22 @@ function AccountContent({ user }: { user: AccountUser }) {
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="self-start md:self-auto flex items-center gap-2 px-4 py-2 border border-stitch rounded-2xs text-xs font-semibold uppercase tracking-wider text-[#474741] hover:text-[#E76F51] hover:border-[#E76F51] transition-colors cursor-pointer disabled:opacity-50"
+            className="self-start md:self-auto flex items-center gap-2 px-4 py-2 bg-white border border-[#D6D5D0] rounded-none text-xs font-inter font-semibold uppercase tracking-[0.14em] text-[#111111] hover:text-[#D92D20] hover:border-[#D92D20] transition-colors cursor-pointer disabled:opacity-50"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{isLoggingOut ? "Ending Session..." : "Sign Out"}</span>
           </button>
         </div>
 
-        {/* Atelier Tab Selector */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stitch mb-8 no-scrollbar">
+        {/* Tab Selector */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#D6D5D0] mb-8">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}
-            className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-2xs whitespace-nowrap transition-all ${
+            className={`px-4 py-2 text-xs font-inter font-semibold uppercase tracking-[0.14em] rounded-none whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === "overview"
-                ? "bg-[#264653] text-white shadow-xs"
-                : "text-[#474741] hover:text-[#264653] hover:bg-surface-container"
+                ? "bg-[#0E0E0E] text-white"
+                : "text-[#555555] hover:text-[#111111] hover:bg-white"
             }`}
           >
             Overview &amp; Sizing
@@ -356,16 +356,22 @@ function AccountContent({ user }: { user: AccountUser }) {
           <button
             type="button"
             onClick={() => setActiveTab("loyalty")}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-2xs whitespace-nowrap transition-all ${
+            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-inter font-semibold uppercase tracking-[0.14em] rounded-none whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === "loyalty"
-                ? "bg-[#264653] text-white shadow-xs"
-                : "text-[#474741] hover:text-[#264653] hover:bg-surface-container"
+                ? "bg-[#0E0E0E] text-white"
+                : "text-[#555555] hover:text-[#111111] hover:bg-white"
             }`}
           >
-            <Award className="w-3.5 h-3.5 text-[#2A9D8F]" />
+            <Award className="w-3.5 h-3.5 text-[#051A6E]" />
             <span>Atelier Privileges</span>
             {loyaltyAccount && (
-              <span className="ml-1 px-1.5 py-0.2 bg-[#2A9D8F]/20 text-[#2A9D8F] text-[10px] rounded-full">
+              <span
+                className={`ml-1 px-1.5 py-0.5 text-[10px] rounded-none font-mono ${
+                  activeTab === "loyalty"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#051A6E]/10 text-[#051A6E]"
+                }`}
+              >
                 {loyaltyAccount.pointsBalance} pts
               </span>
             )}
@@ -374,16 +380,16 @@ function AccountContent({ user }: { user: AccountUser }) {
           <button
             type="button"
             onClick={() => setActiveTab("returns")}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-2xs whitespace-nowrap transition-all ${
+            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-inter font-semibold uppercase tracking-[0.14em] rounded-none whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === "returns"
-                ? "bg-[#264653] text-white shadow-xs"
-                : "text-[#474741] hover:text-[#264653] hover:bg-surface-container"
+                ? "bg-[#0E0E0E] text-white"
+                : "text-[#555555] hover:text-[#111111] hover:bg-white"
             }`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Returns &amp; Exchanges</span>
             {returnsList.length > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[10px] rounded-full">
+              <span className="ml-1 px-1.5 py-0.5 bg-amber-100 text-amber-800 text-[10px] rounded-none font-mono">
                 {returnsList.length}
               </span>
             )}
@@ -392,10 +398,10 @@ function AccountContent({ user }: { user: AccountUser }) {
           <button
             type="button"
             onClick={() => setActiveTab("support")}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-2xs whitespace-nowrap transition-all ${
+            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-inter font-semibold uppercase tracking-[0.14em] rounded-none whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === "support"
-                ? "bg-[#264653] text-white shadow-xs"
-                : "text-[#474741] hover:text-[#264653] hover:bg-surface-container"
+                ? "bg-[#0E0E0E] text-white"
+                : "text-[#555555] hover:text-[#111111] hover:bg-white"
             }`}
           >
             <HelpCircle className="w-3.5 h-3.5" />
@@ -405,10 +411,10 @@ function AccountContent({ user }: { user: AccountUser }) {
           <button
             type="button"
             onClick={() => setActiveTab("preferences")}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-2xs whitespace-nowrap transition-all ${
+            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-inter font-semibold uppercase tracking-[0.14em] rounded-none whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === "preferences"
-                ? "bg-[#264653] text-white shadow-xs"
-                : "text-[#474741] hover:text-[#264653] hover:bg-surface-container"
+                ? "bg-[#0E0E0E] text-white"
+                : "text-[#555555] hover:text-[#111111] hover:bg-white"
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -418,26 +424,26 @@ function AccountContent({ user }: { user: AccountUser }) {
 
         {/* TAB 1: OVERVIEW & SIZING */}
         {activeTab === "overview" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
             {/* Column 1: Member Card & Details */}
-            <div className="lg:col-span-5 flex flex-col gap-space-lg bg-surface-container-low p-space-xl border border-stitch rounded-xs">
-              <div className="flex items-center gap-space-md">
-                <div className="w-16 h-16 rounded-full bg-[#2A9D8F] flex items-center justify-center font-title-editorial text-2xl text-white font-bold border border-white/40 shadow-xs">
+            <div className="lg:col-span-5 flex flex-col gap-5 bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none h-fit">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-none bg-[#051A6E] flex items-center justify-center font-geometric text-xl text-white font-bold">
                   {initials}
                 </div>
                 <div>
-                  <h3 className="font-headline-md text-headline-md text-[#264653]">
+                  <h3 className="font-geometric text-lg font-bold uppercase tracking-tight text-[#111111]">
                     {user.fullName}
                   </h3>
-                  <p className="font-label-caps text-[10px] uppercase text-[#2A9D8F] font-bold">
+                  <p className="font-inter text-[10px] uppercase tracking-[0.16em] text-[#051A6E] font-semibold">
                     Patron of Loomera &bull; Verified Member
                   </p>
                 </div>
               </div>
 
-              <form onSubmit={handleSave} className="flex flex-col gap-space-md mt-4">
+              <form onSubmit={handleSave} className="flex flex-col gap-4 mt-2">
                 <div>
-                  <label className="font-label-caps text-[10px] uppercase text-[#474741] block mb-1 font-semibold">
+                  <label className="font-inter text-[10px] uppercase tracking-[0.16em] text-[#555555] block mb-1.5 font-semibold">
                     Registered Email
                   </label>
                   <input
@@ -445,12 +451,12 @@ function AccountContent({ user }: { user: AccountUser }) {
                     value={user.email}
                     disabled
                     readOnly
-                    className="w-full bg-surface p-space-sm font-body-md text-[#264653] border border-stitch opacity-85 focus-luxury rounded-2xs"
+                    className="w-full bg-[#F4F3EF] px-3 py-2.5 text-sm font-inter text-[#111111] border border-[#D6D5D0] opacity-85 focus-luxury rounded-none"
                   />
                 </div>
 
                 <div>
-                  <label className="font-label-caps text-[10px] uppercase text-[#474741] block mb-1 font-semibold">
+                  <label className="font-inter text-[10px] uppercase tracking-[0.16em] text-[#555555] block mb-1.5 font-semibold">
                     Preferred Tailoring Size
                   </label>
                   <input
@@ -458,15 +464,15 @@ function AccountContent({ user }: { user: AccountUser }) {
                     value={preferredSize}
                     disabled={!isEditing}
                     onChange={(e) => setPreferredSize(e.target.value)}
-                    className="w-full bg-surface p-space-sm font-body-md text-[#264653] border border-stitch disabled:opacity-75 focus-luxury rounded-2xs"
+                    className="w-full bg-[#F4F3EF] px-3 py-2.5 text-sm font-inter text-[#111111] border border-[#D6D5D0] disabled:opacity-75 focus-luxury rounded-none"
                   />
                 </div>
 
-                <div className="pt-space-sm">
+                <div className="pt-2">
                   {isEditing ? (
                     <button
                       type="submit"
-                      className="w-full bg-[#E76F51] text-white font-label-interactive text-label-interactive uppercase py-3 hover:bg-[#d45d3f] transition-colors shadow-xs font-semibold rounded-2xs cursor-pointer focus-luxury"
+                      className="btn-navy w-full focus-luxury"
                     >
                       Save Preferences
                     </button>
@@ -474,7 +480,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                     <button
                       type="button"
                       onClick={() => setIsEditing(true)}
-                      className="w-full bg-[#264653] text-white border border-[#264653] font-label-interactive text-label-interactive uppercase py-3 hover:bg-[#2A9D8F] transition-colors shadow-xs font-semibold rounded-2xs cursor-pointer focus-luxury"
+                      className="btn-primary w-full focus-luxury"
                     >
                       Edit Details
                     </button>
@@ -484,38 +490,38 @@ function AccountContent({ user }: { user: AccountUser }) {
             </div>
 
             {/* Column 2: Wishlist & Recent Orders */}
-            <div className="lg:col-span-7 flex flex-col gap-space-xl">
+            <div className="lg:col-span-7 flex flex-col gap-6">
               {/* Wishlist summary */}
-              <div className="bg-surface p-space-xl border border-stitch shadow-xs rounded-xs" id="wishlist">
-                <div className="flex items-center justify-between mb-space-md border-b border-stitch pb-space-sm">
+              <div className="bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none" id="wishlist">
+                <div className="flex items-center justify-between mb-4 border-b border-[#D6D5D0] pb-3">
                   <div className="flex items-center gap-2">
-                    <Heart className="w-4 h-4 text-[#2A9D8F]" />
-                    <h3 className="font-title-editorial text-title-editorial text-[#264653] font-bold">
+                    <Heart className="w-4 h-4 text-[#051A6E]" />
+                    <h3 className="font-geometric text-sm uppercase tracking-[0.12em] text-[#111111] font-bold">
                       Saved Wishlist ({wishlist.length})
                     </h3>
                   </div>
-                  <span className="font-label-caps text-[10px] text-[#2A9D8F] uppercase font-bold">
+                  <span className="font-inter text-[10px] text-[#051A6E] uppercase tracking-[0.16em] font-semibold">
                     Curated Archive
                   </span>
                 </div>
 
                 {wishlist.length === 0 ? (
-                  <p className="font-body-sm text-[#474741] italic py-6 text-center">
+                  <p className="font-inter text-xs sm:text-sm text-[#555555] py-6 text-center">
                     Your wishlist is empty. Tap the heart icon on any silhouette to save items.
                   </p>
                 ) : (
-                  <div className="flex flex-col gap-space-sm">
+                  <div className="flex flex-col gap-2">
                     {wishlist.map((itemTitle) => (
                       <div
                         key={itemTitle}
-                        className="flex items-center justify-between p-space-sm bg-surface-container-low border border-stitch rounded-2xs"
+                        className="flex items-center justify-between p-3 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none"
                       >
-                        <span className="font-title-editorial text-[#264653] font-bold">
+                        <span className="font-inter text-xs sm:text-sm text-[#111111] font-semibold">
                           {itemTitle}
                         </span>
                         <Link
                           href="/collections/men"
-                          className="font-label-caps text-[11px] text-[#2A9D8F] uppercase hover:text-[#264653] transition-colors underline font-semibold"
+                          className="font-inter text-[11px] text-[#051A6E] uppercase tracking-wider hover:text-[#111111] transition-colors underline font-semibold"
                         >
                           Inspect
                         </Link>
@@ -526,29 +532,29 @@ function AccountContent({ user }: { user: AccountUser }) {
               </div>
 
               {/* Recent Orders Overview */}
-              <div className="bg-surface p-space-xl border border-stitch shadow-xs rounded-xs">
-                <div className="flex items-center justify-between mb-space-md border-b border-stitch pb-space-sm">
+              <div className="bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none">
+                <div className="flex items-center justify-between mb-4 border-b border-[#D6D5D0] pb-3">
                   <div className="flex items-center gap-2">
-                    <PackageOpen className="w-4 h-4 text-[#2A9D8F]" />
-                    <h3 className="font-title-editorial text-title-editorial text-[#264653] font-bold">
+                    <PackageOpen className="w-4 h-4 text-[#051A6E]" />
+                    <h3 className="font-geometric text-sm uppercase tracking-[0.12em] text-[#111111] font-bold">
                       Recent Dispatches
                     </h3>
                   </div>
                   <Link
                     href="/orders"
-                    className="font-label-caps text-[10px] text-[#2A9D8F] uppercase hover:text-[#264653] underline font-bold"
+                    className="font-inter text-[10px] text-[#051A6E] uppercase tracking-wider hover:text-[#111111] underline font-semibold"
                   >
                     View All Orders &rarr;
                   </Link>
                 </div>
 
-                <div className="p-space-lg bg-surface-container-low border border-stitch rounded-2xs text-center py-8">
-                  <p className="font-body-md text-[#474741] text-sm">
+                <div className="p-6 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none text-center">
+                  <p className="font-inter text-[#555555] text-xs sm:text-sm">
                     Track dispatches, live checkpoints, and lodge return manifests.
                   </p>
                   <Link
                     href="/orders"
-                    className="inline-block mt-3 text-xs font-semibold uppercase tracking-wider text-[#2A9D8F] hover:text-[#264653] underline transition-colors"
+                    className="inline-block mt-3 text-xs font-inter font-semibold uppercase tracking-[0.14em] text-[#051A6E] hover:text-[#111111] underline transition-colors"
                   >
                     Open Orders &amp; Logistics Manifest &rarr;
                   </Link>
@@ -556,11 +562,11 @@ function AccountContent({ user }: { user: AccountUser }) {
               </div>
 
               {/* Recently Examined Silhouettes */}
-              <div className="bg-surface p-space-xl border border-stitch shadow-xs rounded-xs">
-                <div className="flex items-center justify-between mb-space-md border-b border-stitch pb-space-sm">
+              <div className="bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none">
+                <div className="flex items-center justify-between mb-4 border-b border-[#D6D5D0] pb-3">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#2A9D8F]" />
-                    <h3 className="font-title-editorial text-title-editorial text-[#264653] font-bold">
+                    <Clock className="w-4 h-4 text-[#051A6E]" />
+                    <h3 className="font-geometric text-sm uppercase tracking-[0.12em] text-[#111111] font-bold">
                       Recently Examined ({views.length})
                     </h3>
                   </div>
@@ -568,7 +574,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                     <button
                       type="button"
                       onClick={handleClearViews}
-                      className="font-label-caps text-[10px] text-[#E76F51] hover:underline uppercase font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="font-inter text-[10px] text-[#D92D20] hover:underline uppercase font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Clear History</span>
@@ -577,7 +583,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                 </div>
 
                 {views.length === 0 ? (
-                  <p className="font-body-sm text-[#474741] italic py-4 text-center text-xs">
+                  <p className="font-inter text-[#555555] py-4 text-center text-xs">
                     No recently viewed silhouettes recorded. Garments you inspect will appear here.
                   </p>
                 ) : (
@@ -586,21 +592,21 @@ function AccountContent({ user }: { user: AccountUser }) {
                       <Link
                         key={v.id}
                         href={`/products/${v.product.id}`}
-                        className="flex items-center gap-3 p-2.5 bg-surface-container-low border border-stitch rounded-2xs hover:border-[#2A9D8F] transition-all group"
+                        className="flex items-center gap-3 p-2.5 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none hover:border-[#111111] transition-colors group"
                       >
-                        <div className="w-12 h-12 bg-white rounded border border-stone-200 overflow-hidden relative shrink-0">
+                        <div className="w-12 h-12 bg-[#E2E1DC] rounded-none border border-[#D6D5D0] overflow-hidden relative shrink-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={v.product.image}
                             alt={v.product.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-title-editorial text-xs font-bold text-[#264653] truncate">
+                          <h4 className="font-inter text-xs font-semibold text-[#111111] truncate">
                             {v.product.title}
                           </h4>
-                          <div className="text-[11px] font-sans font-semibold text-[#264653]">
+                          <div className="text-[11px] font-inter font-semibold text-[#555555]">
                             {formatInr(v.product.price)}
                           </div>
                         </div>
@@ -611,11 +617,11 @@ function AccountContent({ user }: { user: AccountUser }) {
               </div>
 
               {/* Recent Searches */}
-              <div className="bg-surface p-space-xl border border-stitch shadow-xs rounded-xs">
-                <div className="flex items-center justify-between mb-space-md border-b border-stitch pb-space-sm">
+              <div className="bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none">
+                <div className="flex items-center justify-between mb-4 border-b border-[#D6D5D0] pb-3">
                   <div className="flex items-center gap-2">
-                    <Search className="w-4 h-4 text-[#2A9D8F]" />
-                    <h3 className="font-title-editorial text-title-editorial text-[#264653] font-bold">
+                    <Search className="w-4 h-4 text-[#051A6E]" />
+                    <h3 className="font-geometric text-sm uppercase tracking-[0.12em] text-[#111111] font-bold">
                       Recent Inquiries ({searches.length})
                     </h3>
                   </div>
@@ -623,7 +629,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                     <button
                       type="button"
                       onClick={handleClearSearches}
-                      className="font-label-caps text-[10px] text-[#E76F51] hover:underline uppercase font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="font-inter text-[10px] text-[#D92D20] hover:underline uppercase font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Clear Searches</span>
@@ -632,7 +638,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                 </div>
 
                 {searches.length === 0 ? (
-                  <p className="font-body-sm text-[#474741] italic py-4 text-center text-xs">
+                  <p className="font-inter text-[#555555] py-4 text-center text-xs">
                     No previous searches saved. Inquiries through the search bar or AI assistant will be saved here.
                   </p>
                 ) : (
@@ -640,7 +646,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                     {searches.map((s) => (
                       <span
                         key={s.id}
-                        className="text-xs px-3 py-1.5 rounded-full bg-surface-container-low border border-stitch text-[#264653] font-sans font-medium flex items-center gap-1.5"
+                        className="text-xs px-3 py-1.5 rounded-none bg-[#F4F3EF] border border-[#D6D5D0] text-[#111111] font-inter font-medium flex items-center gap-1.5"
                       >
                         <span>&ldquo;{s.searchQuery}&rdquo;</span>
                       </span>
@@ -650,21 +656,21 @@ function AccountContent({ user }: { user: AccountUser }) {
               </div>
 
               {/* Restock Notification Subscriptions */}
-              <div className="bg-surface p-space-xl border border-stitch shadow-xs rounded-xs">
-                <div className="flex items-center justify-between mb-space-md border-b border-stitch pb-space-sm">
+              <div className="bg-white p-6 sm:p-8 border border-[#D6D5D0] rounded-none">
+                <div className="flex items-center justify-between mb-4 border-b border-[#D6D5D0] pb-3">
                   <div className="flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-[#2A9D8F]" />
-                    <h3 className="font-title-editorial text-title-editorial text-[#264653] font-bold">
+                    <Bell className="w-4 h-4 text-[#051A6E]" />
+                    <h3 className="font-geometric text-sm uppercase tracking-[0.12em] text-[#111111] font-bold">
                       Active Restock Subscriptions ({notifications.length})
                     </h3>
                   </div>
-                  <span className="font-label-caps text-[10px] text-[#2A9D8F] uppercase font-bold">
+                  <span className="font-inter text-[10px] text-[#051A6E] uppercase tracking-[0.16em] font-semibold">
                     Atelier Logistics
                   </span>
                 </div>
 
                 {notifications.length === 0 ? (
-                  <p className="font-body-sm text-[#474741] italic py-4 text-center text-xs">
+                  <p className="font-inter text-[#555555] py-4 text-center text-xs">
                     No active restock alerts. When an out-of-stock piece is requested, alerts will appear here.
                   </p>
                 ) : (
@@ -672,20 +678,20 @@ function AccountContent({ user }: { user: AccountUser }) {
                     {notifications.map((n) => (
                       <div
                         key={n.id}
-                        className="flex items-center justify-between p-space-sm bg-surface-container-low border border-stitch rounded-2xs"
+                        className="flex items-center justify-between p-3 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none"
                       >
                         <div>
-                          <div className="font-title-editorial text-xs font-bold text-[#264653]">
+                          <div className="font-inter text-xs font-semibold text-[#111111]">
                             {n.productTitle}
                           </div>
-                          <div className="text-[11px] font-sans text-stone-500">
+                          <div className="text-[11px] font-inter text-[#555555]">
                             Size {n.size} &bull; {n.color}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleCancelNotification(n.id)}
-                          className="text-[11px] text-[#E76F51] hover:underline font-medium cursor-pointer"
+                          className="text-[11px] text-[#D92D20] hover:underline font-medium cursor-pointer"
                         >
                           Cancel Alert
                         </button>
@@ -703,71 +709,71 @@ function AccountContent({ user }: { user: AccountUser }) {
           <div className="space-y-8">
             {/* Top Tier & Points Card */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#264653] text-white p-6 rounded-xs shadow-md border border-[#264653] flex flex-col justify-between">
+              <div className="bg-[#0E0E0E] text-white p-6 rounded-none border border-[#2D2D2D] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-label-caps text-[10px] uppercase tracking-widest text-[#2A9D8F] font-bold">
+                    <span className="font-inter text-[10px] uppercase tracking-[0.18em] text-[#A3A3A3] font-semibold">
                       Membership Tier
                     </span>
-                    <Award className="w-5 h-5 text-[#2A9D8F]" />
+                    <Award className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-headline-lg text-2xl font-serif">
+                  <h3 className="font-geometric text-2xl font-bold uppercase tracking-tight">
                     {loyaltyAccount ? loyaltyAccount.tier.replace(/_/g, " ") : "SILVER PATRON"}
                   </h3>
-                  <p className="text-xs text-white/70 mt-1">
+                  <p className="text-xs text-[#A3A3A3] mt-1 font-inter">
                     Earn 1 reward point per ₹10 spent on tailored garments.
                   </p>
                 </div>
-                <div className="pt-6 border-t border-white/10 mt-6">
-                  <span className="text-[11px] text-white/60 uppercase">Tier Privilege Level</span>
-                  <p className="text-sm font-semibold text-[#2A9D8F]">Complimentary Alteration Coverage</p>
+                <div className="pt-6 border-t border-white/15 mt-6">
+                  <span className="text-[10px] text-[#A3A3A3] uppercase tracking-wider">Tier Privilege Level</span>
+                  <p className="text-sm font-semibold text-white mt-0.5">Complimentary Alteration Coverage</p>
                 </div>
               </div>
 
-              <div className="bg-surface-container-low border border-stitch p-6 rounded-xs shadow-xs flex flex-col justify-between">
+              <div className="bg-white border border-[#D6D5D0] p-6 rounded-none flex flex-col justify-between">
                 <div>
-                  <span className="font-label-caps text-[10px] uppercase tracking-widest text-[#2A9D8F] font-bold">
+                  <span className="font-inter text-[10px] uppercase tracking-[0.18em] text-[#051A6E] font-semibold">
                     Available Balance
                   </span>
-                  <div className="font-headline-lg text-3xl font-serif text-[#264653] mt-2">
+                  <div className="font-geometric text-3xl font-bold text-[#111111] mt-2">
                     {loyaltyAccount?.pointsBalance || 0}{" "}
-                    <span className="text-sm font-sans font-normal text-[#8a8a82]">PTS</span>
+                    <span className="text-sm font-inter font-normal text-[#555555]">PTS</span>
                   </div>
-                  <p className="text-xs text-[#474741] mt-1">
+                  <p className="text-xs text-[#555555] mt-1 font-inter">
                     Redeemable during checkout for instant voucher credits.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-stitch mt-4 text-xs text-[#8a8a82]">
+                <div className="pt-4 border-t border-[#D6D5D0] mt-4 text-xs text-[#555555]">
                   Lifetime Earned:{" "}
-                  <strong className="text-[#264653]">{loyaltyAccount?.lifetimePoints || 0} pts</strong>
+                  <strong className="text-[#111111]">{loyaltyAccount?.lifetimePoints || 0} pts</strong>
                 </div>
               </div>
 
               {/* Referral Bonus Card */}
-              <div className="bg-surface-container-low border border-stitch p-6 rounded-xs shadow-xs flex flex-col justify-between">
+              <div className="bg-white border border-[#D6D5D0] p-6 rounded-none flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-1.5 text-[#E76F51] mb-2 font-bold text-xs uppercase">
+                  <div className="flex items-center gap-1.5 text-[#051A6E] mb-2 font-semibold text-xs uppercase tracking-wider">
                     <Gift className="w-4 h-4" />
                     <span>Invite a Gentleman</span>
                   </div>
-                  <h4 className="font-headline-sm text-sm font-serif text-[#264653]">
+                  <h4 className="font-geometric text-sm font-bold uppercase tracking-wider text-[#111111]">
                     Earn 250 Privilege Points
                   </h4>
-                  <p className="text-xs text-[#474741] mt-1">
+                  <p className="text-xs text-[#555555] mt-1 font-inter leading-relaxed">
                     Share your personal referral code. When a friend places their first commission, both receive
                     250 bonus points.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-stitch">
+                <div className="mt-4 pt-4 border-t border-[#D6D5D0]">
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 bg-surface border border-stitch px-3 py-2 rounded-2xs text-xs font-mono font-bold text-[#264653] tracking-widest text-center">
+                    <div className="flex-1 bg-[#F4F3EF] border border-[#D6D5D0] px-3 py-2 rounded-none text-xs font-mono font-bold text-[#111111] tracking-widest text-center">
                       {loyaltyAccount?.referralCode || "LOOMERA-MEMBER"}
                     </div>
                     <button
                       type="button"
                       onClick={handleCopyReferral}
-                      className="px-3 py-2 bg-[#264653] hover:bg-[#2A9D8F] text-white rounded-2xs text-xs font-semibold uppercase transition-colors flex items-center gap-1"
+                      className="px-3 py-2 bg-[#0E0E0E] hover:bg-[#262626] text-white rounded-none text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       {copiedReferral ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedReferral ? "Copied" : "Copy"}</span>
@@ -778,22 +784,22 @@ function AccountContent({ user }: { user: AccountUser }) {
             </div>
 
             {/* Loyalty Transactions Ledger */}
-            <div className="bg-surface-container-low border border-stitch rounded-xs p-6 shadow-xs">
-              <h3 className="font-headline-sm text-base font-serif text-[#264653] border-b border-stitch pb-3 mb-4">
+            <div className="bg-white border border-[#D6D5D0] rounded-none p-6">
+              <h3 className="font-geometric text-sm font-bold uppercase tracking-wider text-[#111111] border-b border-[#D6D5D0] pb-3 mb-4">
                 Privilege Points Ledger
               </h3>
 
               {loyaltyTxns.length === 0 ? (
-                <div className="text-center py-8 text-xs text-[#8a8a82]">
+                <div className="text-center py-8 text-xs text-[#555555]">
                   No points activity recorded yet. Orders placed will automatically accrue points.
                 </div>
               ) : (
-                <div className="divide-y divide-stitch/60 text-xs">
+                <div className="divide-y divide-[#D6D5D0] text-xs">
                   {loyaltyTxns.map((tx) => (
                     <div key={tx.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between">
                       <div>
-                        <span className="font-semibold text-[#264653] uppercase">{tx.reason}</span>
-                        <p className="text-[11px] text-[#8a8a82]">
+                        <span className="font-semibold text-[#111111] uppercase">{tx.reason}</span>
+                        <p className="text-[11px] text-[#555555]">
                           {new Date(tx.createdAt).toLocaleDateString("en-IN", {
                             day: "numeric",
                             month: "short",
@@ -803,7 +809,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                       </div>
                       <span
                         className={`font-bold font-mono text-sm ${
-                          tx.points >= 0 ? "text-[#2A9D8F]" : "text-red-600"
+                          tx.points >= 0 ? "text-[#1E6B45]" : "text-[#D92D20]"
                         }`}
                       >
                         {tx.points >= 0 ? `+${tx.points}` : tx.points} PTS
@@ -819,28 +825,28 @@ function AccountContent({ user }: { user: AccountUser }) {
         {/* TAB 3: RETURNS & EXCHANGES */}
         {activeTab === "returns" && (
           <div className="space-y-6">
-            <div className="bg-surface-container-low border border-stitch rounded-xs p-6 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stitch pb-4 mb-4">
+            <div className="bg-white border border-[#D6D5D0] rounded-none p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D6D5D0] pb-4 mb-4">
                 <div>
-                  <h3 className="font-headline-sm text-base font-serif text-[#264653]">
+                  <h3 className="font-geometric text-base font-bold uppercase tracking-tight text-[#111111]">
                     15-Day Bespoke Guarantee Manifests
                   </h3>
-                  <p className="text-xs text-[#474741] mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5 font-inter">
                     View active return and exchange requests. Pickups are scheduled directly to your door.
                   </p>
                 </div>
                 <Link
                   href="/orders"
-                  className="px-4 py-2 bg-[#264653] hover:bg-[#2A9D8F] text-white text-xs font-semibold uppercase tracking-wider rounded-2xs transition-colors self-start"
+                  className="btn-primary self-start"
                 >
                   Initiate Return From Order &rarr;
                 </Link>
               </div>
 
               {returnsList.length === 0 ? (
-                <div className="text-center py-12 text-xs text-[#8a8a82]">
-                  <RotateCcw className="w-8 h-8 mx-auto mb-2 text-[#2A9D8F]/50" />
-                  <p className="font-medium text-[#264653]">No Return or Exchange Requests Lodged</p>
+                <div className="text-center py-12 text-xs text-[#555555]">
+                  <RotateCcw className="w-8 h-8 mx-auto mb-2 text-[#051A6E]/50" />
+                  <p className="font-semibold text-[#111111]">No Return or Exchange Requests Lodged</p>
                   <p className="mt-1">
                     Delivered orders within 15 days of dispatch are eligible for complimentary size exchanges or full
                     refunds.
@@ -851,14 +857,14 @@ function AccountContent({ user }: { user: AccountUser }) {
                   {returnsList.map((ret) => (
                     <div
                       key={ret.id}
-                      className="p-4 bg-surface border border-stitch rounded-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="p-4 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs uppercase text-[#264653]">{ret.type}</span>
-                          <span className="text-xs text-[#8a8a82]">&bull; {ret.reason}</span>
+                          <span className="font-bold text-xs uppercase text-[#111111]">{ret.type}</span>
+                          <span className="text-xs text-[#555555]">&bull; {ret.reason}</span>
                         </div>
-                        <p className="text-[11px] text-[#8a8a82] mt-1">
+                        <p className="text-[11px] text-[#555555] mt-1">
                           Lodged on{" "}
                           {new Date(ret.createdAt).toLocaleDateString("en-IN", {
                             day: "numeric",
@@ -871,18 +877,18 @@ function AccountContent({ user }: { user: AccountUser }) {
                       <div className="flex items-center gap-4">
                         {ret.refundAmountInr > 0 && (
                           <div className="text-right">
-                            <span className="text-[10px] text-[#8a8a82] block uppercase">Refund Value</span>
-                            <span className="text-xs font-bold text-[#264653]">
+                            <span className="text-[10px] text-[#555555] block uppercase">Refund Value</span>
+                            <span className="text-xs font-bold text-[#111111]">
                               {formatInr(ret.refundAmountInr)}
                             </span>
                           </div>
                         )}
                         <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                          className={`px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider ${
                             ret.status === "APPROVED" || ret.status === "REFUNDED"
-                              ? "bg-[#2A9D8F]/15 text-[#2A9D8F]"
+                              ? "bg-[#1E6B45]/10 text-[#1E6B45]"
                               : ret.status === "REJECTED"
-                              ? "bg-red-100 text-red-700"
+                              ? "bg-red-100 text-[#D92D20]"
                               : "bg-amber-100 text-amber-800"
                           }`}
                         >
@@ -900,20 +906,20 @@ function AccountContent({ user }: { user: AccountUser }) {
         {/* TAB 4: CONCIERGE SUPPORT */}
         {activeTab === "support" && (
           <div className="space-y-6">
-            <div className="bg-surface-container-low border border-stitch rounded-xs p-6 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stitch pb-4 mb-4">
+            <div className="bg-white border border-[#D6D5D0] rounded-none p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D6D5D0] pb-4 mb-4">
                 <div>
-                  <h3 className="font-headline-sm text-base font-serif text-[#264653]">
+                  <h3 className="font-geometric text-base font-bold uppercase tracking-tight text-[#111111]">
                     Concierge Support Inquiries
                   </h3>
-                  <p className="text-xs text-[#474741] mt-0.5">
+                  <p className="text-xs text-[#555555] mt-0.5 font-inter">
                     Direct communication with the Loomera atelier team for sizing, shipping, and order assistance.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowNewTicketForm(!showNewTicketForm)}
-                  className="px-4 py-2 bg-[#2A9D8F] hover:bg-[#238276] text-white text-xs font-semibold uppercase tracking-wider rounded-2xs transition-colors self-start"
+                  className="btn-navy self-start"
                 >
                   {showNewTicketForm ? "Cancel Inquiry" : "+ Lodge New Inquiry"}
                 </button>
@@ -923,20 +929,20 @@ function AccountContent({ user }: { user: AccountUser }) {
               {showNewTicketForm && (
                 <form
                   onSubmit={handleCreateTicket}
-                  className="mb-6 p-4 bg-surface border border-stitch rounded-2xs space-y-3"
+                  className="mb-6 p-4 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none space-y-3"
                 >
-                  <h4 className="font-label-caps text-xs uppercase font-bold text-[#264653]">
+                  <h4 className="font-inter text-xs uppercase tracking-wider font-semibold text-[#111111]">
                     Lodge Atelier Inquiry
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] uppercase font-semibold text-[#474741] mb-1">
+                      <label className="block text-[10px] uppercase font-semibold text-[#555555] mb-1">
                         Category
                       </label>
                       <select
                         value={newTicketCategory}
                         onChange={(e) => setNewTicketCategory(e.target.value)}
-                        className="w-full px-3 py-2 bg-surface-container border border-stitch rounded-2xs text-xs text-[#264653]"
+                        className="w-full px-3 py-2 bg-white border border-[#D6D5D0] rounded-none text-xs text-[#111111] focus-luxury"
                       >
                         <option value="GENERAL">General Concierge</option>
                         <option value="ORDER_STATUS">Order Status &amp; Tracking</option>
@@ -946,7 +952,7 @@ function AccountContent({ user }: { user: AccountUser }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-semibold text-[#474741] mb-1">
+                      <label className="block text-[10px] uppercase font-semibold text-[#555555] mb-1">
                         Subject
                       </label>
                       <input
@@ -955,12 +961,12 @@ function AccountContent({ user }: { user: AccountUser }) {
                         value={newTicketSubject}
                         onChange={(e) => setNewTicketSubject(e.target.value)}
                         placeholder="e.g. Sizing inquiry for Nehru Jacket"
-                        className="w-full px-3 py-2 bg-surface-container border border-stitch rounded-2xs text-xs text-[#264653]"
+                        className="w-full px-3 py-2 bg-white border border-[#D6D5D0] rounded-none text-xs text-[#111111] focus-luxury"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase font-semibold text-[#474741] mb-1">
+                    <label className="block text-[10px] uppercase font-semibold text-[#555555] mb-1">
                       Message
                     </label>
                     <textarea
@@ -969,14 +975,14 @@ function AccountContent({ user }: { user: AccountUser }) {
                       value={newTicketMessage}
                       onChange={(e) => setNewTicketMessage(e.target.value)}
                       placeholder="Describe your inquiry..."
-                      className="w-full px-3 py-2 bg-surface-container border border-stitch rounded-2xs text-xs text-[#264653] resize-none"
+                      className="w-full px-3 py-2 bg-white border border-[#D6D5D0] rounded-none text-xs text-[#111111] resize-none focus-luxury"
                     />
                   </div>
                   <div className="flex justify-end">
                     <button
                       type="submit"
                       disabled={isSubmittingTicket}
-                      className="px-5 py-2 bg-[#264653] hover:bg-[#1f3742] text-white text-xs font-semibold uppercase tracking-wider rounded-2xs disabled:opacity-50"
+                      className="btn-primary disabled:opacity-50"
                     >
                       {isSubmittingTicket ? "Submitting..." : "Dispatch Inquiry"}
                     </button>
@@ -985,29 +991,29 @@ function AccountContent({ user }: { user: AccountUser }) {
               )}
 
               {ticketsList.length === 0 ? (
-                <div className="text-center py-12 text-xs text-[#8a8a82]">
-                  <HelpCircle className="w-8 h-8 mx-auto mb-2 text-[#2A9D8F]/50" />
-                  <p className="font-medium text-[#264653]">No Active Support Tickets</p>
+                <div className="text-center py-12 text-xs text-[#555555]">
+                  <HelpCircle className="w-8 h-8 mx-auto mb-2 text-[#051A6E]/50" />
+                  <p className="font-semibold text-[#111111]">No Active Support Tickets</p>
                   <p className="mt-1">Need assistance? Lodge an inquiry above or chat with our AI Stylist.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {ticketsList.map((ticket) => (
-                    <div key={ticket.id} className="p-4 bg-surface border border-stitch rounded-2xs">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stitch pb-2 mb-2">
+                    <div key={ticket.id} className="p-4 bg-[#F4F3EF] border border-[#D6D5D0] rounded-none">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D6D5D0] pb-2 mb-2">
                         <div>
-                          <span className="font-label-caps text-[10px] uppercase text-[#2A9D8F] font-bold">
+                          <span className="font-inter text-[10px] uppercase tracking-wider text-[#051A6E] font-semibold">
                             {ticket.category.replace(/_/g, " ")}
                           </span>
-                          <h4 className="font-title-editorial text-sm font-bold text-[#264653]">
+                          <h4 className="font-geometric text-sm font-bold text-[#111111]">
                             {ticket.subject}
                           </h4>
                         </div>
                         <div className="flex items-center gap-2">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                            className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase ${
                               ticket.status === "RESOLVED" || ticket.status === "CLOSED"
-                                ? "bg-[#2A9D8F]/15 text-[#2A9D8F]"
+                                ? "bg-[#1E6B45]/10 text-[#1E6B45]"
                                 : "bg-amber-100 text-amber-800"
                             }`}
                           >
@@ -1021,13 +1027,13 @@ function AccountContent({ user }: { user: AccountUser }) {
                           {ticket.messages.slice(-2).map((m) => (
                             <div
                               key={m.id}
-                              className={`p-2 rounded-2xs text-xs ${
+                              className={`p-2.5 rounded-none text-xs ${
                                 m.senderRole === "ADMIN" || m.senderRole === "SUPPORT"
-                                  ? "bg-[#2A9D8F]/10 border border-[#2A9D8F]/20 text-[#264653]"
-                                  : "bg-surface-container-low border border-stitch text-[#474741]"
+                                  ? "bg-[#051A6E]/5 border border-[#051A6E]/20 text-[#111111]"
+                                  : "bg-white border border-[#D6D5D0] text-[#555555]"
                               }`}
                             >
-                              <div className="flex items-center justify-between text-[10px] text-[#8a8a82] mb-1">
+                              <div className="flex items-center justify-between text-[10px] text-[#555555] mb-1">
                                 <span className="font-bold uppercase">
                                   {m.senderRole === "CUSTOMER" ? "You" : "Atelier Concierge"}
                                 </span>
@@ -1056,11 +1062,11 @@ function AccountContent({ user }: { user: AccountUser }) {
         {/* TAB 5: ALERT PREFERENCES */}
         {activeTab === "preferences" && (
           <div className="max-w-2xl">
-            <div className="bg-surface-container-low border border-stitch rounded-xs p-6 shadow-xs">
-              <h3 className="font-headline-sm text-base font-serif text-[#264653] border-b border-stitch pb-3 mb-4">
+            <div className="bg-white border border-[#D6D5D0] rounded-none p-6">
+              <h3 className="font-geometric text-base font-bold uppercase tracking-tight text-[#111111] border-b border-[#D6D5D0] pb-3 mb-4">
                 Communication &amp; Notification Controls
               </h3>
-              <p className="text-xs text-[#474741] mb-6 leading-relaxed">
+              <p className="text-xs text-[#555555] mb-6 leading-relaxed font-inter">
                 Configure your transmission preferences for order manifests, tracking updates, and seasonal
                 curations. You retain complete sovereignty over your contact channels.
               </p>
@@ -1072,13 +1078,13 @@ function AccountContent({ user }: { user: AccountUser }) {
                       type="checkbox"
                       checked={prefs.emailOrderUpdates}
                       onChange={(e) => setPrefs({ ...prefs, emailOrderUpdates: e.target.checked })}
-                      className="mt-0.5 accent-[#264653] rounded"
+                      className="mt-0.5 accent-[#051A6E] rounded-none"
                     />
                     <div>
-                      <span className="font-bold text-xs text-[#264653] block">
+                      <span className="font-semibold text-xs text-[#111111] block">
                         Email Order Manifests &amp; Dispatch Updates
                       </span>
-                      <span className="text-[11px] text-[#8a8a82]">
+                      <span className="text-[11px] text-[#555555]">
                         Receive digital receipts, tracking links, and delivery confirmations (Recommended).
                       </span>
                     </div>
@@ -1089,13 +1095,13 @@ function AccountContent({ user }: { user: AccountUser }) {
                       type="checkbox"
                       checked={prefs.smsOrderUpdates}
                       onChange={(e) => setPrefs({ ...prefs, smsOrderUpdates: e.target.checked })}
-                      className="mt-0.5 accent-[#264653] rounded"
+                      className="mt-0.5 accent-[#051A6E] rounded-none"
                     />
                     <div>
-                      <span className="font-bold text-xs text-[#264653] block">
+                      <span className="font-semibold text-xs text-[#111111] block">
                         SMS Express Delivery Checkpoints
                       </span>
-                      <span className="text-[11px] text-[#8a8a82]">
+                      <span className="text-[11px] text-[#555555]">
                         Receive instant SMS alerts when your bespoke parcel is out for doorstep delivery.
                       </span>
                     </div>
@@ -1106,13 +1112,13 @@ function AccountContent({ user }: { user: AccountUser }) {
                       type="checkbox"
                       checked={prefs.whatsappUpdates}
                       onChange={(e) => setPrefs({ ...prefs, whatsappUpdates: e.target.checked })}
-                      className="mt-0.5 accent-[#264653] rounded"
+                      className="mt-0.5 accent-[#051A6E] rounded-none"
                     />
                     <div>
-                      <span className="font-bold text-xs text-[#264653] block">
+                      <span className="font-semibold text-xs text-[#111111] block">
                         WhatsApp Concierge Messaging
                       </span>
-                      <span className="text-[11px] text-[#8a8a82]">
+                      <span className="text-[11px] text-[#555555]">
                         Real-time courier tracking and interactive alterations assistance via WhatsApp.
                       </span>
                     </div>
@@ -1123,24 +1129,24 @@ function AccountContent({ user }: { user: AccountUser }) {
                       type="checkbox"
                       checked={prefs.emailPromotions}
                       onChange={(e) => setPrefs({ ...prefs, emailPromotions: e.target.checked })}
-                      className="mt-0.5 accent-[#264653] rounded"
+                      className="mt-0.5 accent-[#051A6E] rounded-none"
                     />
                     <div>
-                      <span className="font-bold text-xs text-[#264653] block">
+                      <span className="font-semibold text-xs text-[#111111] block">
                         Seasonal Lookbooks &amp; Atelier Privilege Drops
                       </span>
-                      <span className="text-[11px] text-[#8a8a82]">
+                      <span className="text-[11px] text-[#555555]">
                         Curated editorial invitations and exclusive early access to handloom collections.
                       </span>
                     </div>
                   </label>
                 </div>
 
-                <div className="pt-4 border-t border-stitch flex items-center justify-end">
+                <div className="pt-4 border-t border-[#D6D5D0] flex items-center justify-end">
                   <button
                     type="submit"
                     disabled={isSavingPrefs}
-                    className="px-6 py-2.5 bg-[#264653] hover:bg-[#2A9D8F] text-white text-xs font-semibold uppercase tracking-wider rounded-2xs transition-colors disabled:opacity-50"
+                    className="btn-primary disabled:opacity-50"
                   >
                     {isSavingPrefs ? "Saving..." : "Save Preferences"}
                   </button>
@@ -1156,7 +1162,7 @@ function AccountContent({ user }: { user: AccountUser }) {
 
 export default function AccountClient({ user }: { user: AccountUser }) {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-[#ECEBE6]">
       <Header />
       <AccountContent user={user} />
       <Footer />

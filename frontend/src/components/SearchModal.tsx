@@ -99,12 +99,12 @@ export default function SearchModal() {
       aria-modal="true"
       aria-label="Search LOOMERA"
     >
-      <div className="w-full bg-white shadow-2xl border-b border-[#E5E7EB] pt-6 pb-8 px-4 sm:px-8">
+      <div className="w-full bg-white shadow-2xl border-b border-[#D6D5D0] pt-6 pb-8 px-4 sm:px-8 rounded-none">
         <div className="max-w-4xl mx-auto">
           {/* Top Search Input Bar */}
-          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
-            <div className="flex-1 flex items-center gap-3 bg-gray-50 rounded-full px-5 py-2.5 border border-[#E5E7EB]">
-              <Search className="w-5 h-5 text-gray-500 flex-shrink-0" />
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#D6D5D0]">
+            <div className="flex-1 flex items-center gap-3 bg-[#F4F3EF] rounded-none px-4 py-3 border border-[#D6D5D0] focus-within:border-[#051A6E] transition-colors">
+              <Search className="w-4 h-4 text-[#555555] flex-shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -112,13 +112,13 @@ export default function SearchModal() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by garment, fabric, color, or collection..."
                 aria-label="Search query"
-                className="w-full bg-transparent text-sm sm:text-base font-futura text-black placeholder:text-gray-400 focus:outline-none"
+                className="w-full bg-transparent text-xs sm:text-sm font-inter text-[#111111] placeholder:text-[#555555] focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="p-1 text-gray-400 hover:text-black cursor-pointer"
+                  className="p-1 text-[#555555] hover:text-[#111111] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -128,10 +128,11 @@ export default function SearchModal() {
             <button
               type="button"
               onClick={handleClose}
-              className="p-2 text-black hover:text-[#051A6E] cursor-pointer"
+              className="p-2 text-[#111111] hover:text-[#051A6E] cursor-pointer flex items-center gap-1.5 focus-luxury"
               aria-label="Close search"
             >
-              <X className="w-6 h-6" />
+              <span className="text-[11px] font-mono text-[#555555] uppercase hidden sm:inline">ESC</span>
+              <X className="w-6 h-6 stroke-[1.5]" />
             </button>
           </div>
 
@@ -184,24 +185,24 @@ export default function SearchModal() {
                       key={product.id}
                       href={`/products/${product.id}`}
                       onClick={handleClose}
-                      className="group flex flex-col bg-white border border-[#E5E7EB] hover:border-black transition-colors rounded-[4px] overflow-hidden p-2"
+                      className="group flex flex-col bg-white border border-[#D6D5D0] hover:border-[#111111] transition-colors rounded-none overflow-hidden p-2 focus-luxury"
                     >
-                      <div className="relative w-full aspect-[3/4] bg-gray-100 mb-2 overflow-hidden">
+                      <div className="relative w-full aspect-[3/4] bg-[#E2E1DC] mb-2 overflow-hidden rounded-none">
                         <Image
                           src={product.image}
                           alt={product.title}
                           fill
                           sizes="150px"
-                          className="object-cover group-hover:scale-105 transition-transform"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="text-[10px] uppercase text-gray-500 font-bold tracking-wider">
+                      <span className="text-[10px] uppercase text-[#555555] font-geometric font-semibold tracking-wider">
                         {product.category}
                       </span>
-                      <h4 className="text-xs font-bold text-black group-hover:text-[#051A6E] line-clamp-1 uppercase">
+                      <h4 className="text-xs font-geometric font-bold text-[#111111] group-hover:text-[#051A6E] line-clamp-1 uppercase">
                         {product.title}
                       </h4>
-                      <p className="text-xs font-bold text-black mt-1">
+                      <p className="text-xs font-inter font-semibold text-[#111111] mt-1">
                         {formatInr(product.price)}
                       </p>
                     </Link>

@@ -152,15 +152,14 @@ Crucially, this initiative was executed as a **complete visual redesign without 
 All visual verification artifacts were captured using live Playwright headless browser automation against the running production server on port 3000, and are preserved in the repository at [docs/screenshots/](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/):
 
 1. **Desktop Ultra-Wide (1440 × 900 px):**
-   - [`docs/screenshots/qa-desktop-1440-full-loaded.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-desktop-1440-full-loaded.png) — Complete full-page render showing all 7 bands loaded.
-   - [`docs/screenshots/qa-desktop-1440.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-desktop-1440.png) — Top-of-page viewport showing Announcement Bar, Header, and Hero.
+   - [`docs/screenshots/qa-desktop-1440-full.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-desktop-1440-full.png) — Complete full-page render showing all 7 bands loaded.
    - [`docs/screenshots/qa-desktop-1440-hero.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-desktop-1440-hero.png) — Focused hero wordmark and model overlap.
 2. **Laptop Standard (1280 × 800 px):**
    - [`docs/screenshots/qa-laptop-1280.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-laptop-1280.png) — Viewport render at standard laptop width.
 3. **Tablet Portrait (768 × 1024 px):**
    - [`docs/screenshots/qa-tablet-768.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-tablet-768.png) — Tablet layout transition, mobile header, and 2-column grid.
 4. **Mobile Standard (390 × 844 px):**
-   - [`docs/screenshots/qa-mobile-390-refined.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-mobile-390-refined.png) — Mobile viewport with refined flex header and responsive hero.
+   - [`docs/screenshots/qa-mobile-390.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-mobile-390.png) — Mobile viewport with refined flex header and responsive hero.
 5. **Small Mobile (320 × 568 px):**
    - [`docs/screenshots/qa-mobile-320-loomera.png`](file:///c:/Users/gopal/Downloads/lommera/docs/screenshots/qa-mobile-320-loomera.png) — Edge-case narrow phone layout with zero horizontal overflow.
 6. **Interactive Modals:**

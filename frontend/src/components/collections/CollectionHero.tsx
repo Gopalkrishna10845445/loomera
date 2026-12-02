@@ -20,18 +20,18 @@ export default function CollectionHero({
   onSecondaryClick,
 }: CollectionHeroProps) {
   return (
-    <section className="relative w-full bg-white border-b border-[#E5E7EB] overflow-hidden">
+    <section className="relative w-full bg-white border-b border-[#D6D5D0] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs uppercase tracking-wider text-gray-500 mb-6 font-futura"
+          className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-gray-500 mb-6 font-geometric font-semibold"
         >
-          <Link href="/" className="hover:text-black transition-colors">
+          <Link href="/" className="hover:text-black transition-colors focus-luxury">
             HOME
           </Link>
           <span>/</span>
-          <Link href="/collections/men" className="hover:text-black transition-colors">
+          <Link href="/collections/men" className="hover:text-black transition-colors focus-luxury">
             COLLECTIONS
           </Link>
           <span>/</span>
@@ -43,15 +43,15 @@ export default function CollectionHero({
           {/* Left Column: Typography & Conversion Info */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-[1.5px] text-[#051A6E]">
+              <span className="text-xs font-geometric font-bold uppercase tracking-[0.18em] text-[#051A6E]">
                 {config.eyebrow.toUpperCase()}
               </span>
-              <span className="text-xs uppercase font-bold px-2 py-0.5 bg-gray-100 text-gray-800">
+              <span className="text-xs font-mono uppercase font-semibold px-2 py-0.5 bg-[#F4F3EF] text-[#111111] border border-[#D6D5D0]">
                 {itemCount} {itemCount === 1 ? "STYLE" : "STYLES"}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-black leading-[1.08]">
+            <h1 className="font-geometric text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-black leading-[1.08]">
               {config.headline.toUpperCase()}{" "}
               {config.headlineBreak && (
                 <span className="block text-gray-600 font-bold mt-1">
@@ -88,7 +88,7 @@ export default function CollectionHero({
           </div>
 
           {/* Right Column: Editorial Visual */}
-          <div className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] rounded-[8px] overflow-hidden bg-gray-100 border border-[#E5E7EB]">
+          <div className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] rounded-none overflow-hidden bg-[#E2E1DC] border border-[#D6D5D0]">
             <Image
               src={config.heroImage}
               alt={config.heroImageAlt}

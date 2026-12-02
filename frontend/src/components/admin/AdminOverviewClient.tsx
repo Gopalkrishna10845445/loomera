@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { IndianRupee, ShoppingBag, Package, AlertTriangle } from "lucide-react";
 import { formatInr } from "@/lib/currency";
 import {
   BusinessSummaryMetrics,
@@ -58,15 +59,15 @@ export default function AdminOverviewClient({
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Revenue */}
-        <div className="bg-white rounded-lg p-5 border border-[#E5E7EB] relative overflow-hidden">
-          <div className="flex items-center justify-between text-neutral-500 mb-2">
+        <div className="bg-white rounded-none p-5 border border-[#D6D5D0] relative overflow-hidden">
+          <div className="flex items-center justify-between text-[#555555] mb-2">
             <span className="text-xs uppercase font-bold tracking-wider text-[#2D2D2D]">Gross Revenue</span>
-            <span className="text-lg">💰</span>
+            <IndianRupee className="w-4 h-4 text-[#051A6E]" />
           </div>
-          <p className="text-2xl font-sans font-bold text-black">
+          <p className="text-2xl font-sans font-bold text-[#111111]">
             {formatInr(summary.grossRevenueInr)}
           </p>
-          <div className="flex items-center gap-2 mt-2 text-xs text-neutral-500">
+          <div className="flex items-center gap-2 mt-2 text-xs text-[#555555]">
             <span>Net: {formatInr(summary.netRevenueInr)}</span>
             <span>•</span>
             <span>{summary.paidOrders} paid orders</span>
@@ -74,15 +75,15 @@ export default function AdminOverviewClient({
         </div>
 
         {/* Total Orders */}
-        <div className="bg-white rounded-lg p-5 border border-[#E5E7EB] relative overflow-hidden">
-          <div className="flex items-center justify-between text-neutral-500 mb-2">
+        <div className="bg-white rounded-none p-5 border border-[#D6D5D0] relative overflow-hidden">
+          <div className="flex items-center justify-between text-[#555555] mb-2">
             <span className="text-xs uppercase font-bold tracking-wider text-[#2D2D2D]">Orders Lifetime</span>
-            <span className="text-lg">🛍️</span>
+            <ShoppingBag className="w-4 h-4 text-[#051A6E]" />
           </div>
-          <p className="text-2xl font-sans font-bold text-black">
+          <p className="text-2xl font-sans font-bold text-[#111111]">
             {summary.totalOrders}
           </p>
-          <div className="flex items-center gap-2 mt-2 text-xs text-neutral-500">
+          <div className="flex items-center gap-2 mt-2 text-xs text-[#555555]">
             <span>AOV: {formatInr(summary.averageOrderValueInr)}</span>
             <span>•</span>
             <span>{summary.cancelledOrders} cancelled</span>
@@ -90,15 +91,15 @@ export default function AdminOverviewClient({
         </div>
 
         {/* Inventory Valuation */}
-        <div className="bg-white rounded-lg p-5 border border-[#E5E7EB] relative overflow-hidden">
-          <div className="flex items-center justify-between text-neutral-500 mb-2">
+        <div className="bg-white rounded-none p-5 border border-[#D6D5D0] relative overflow-hidden">
+          <div className="flex items-center justify-between text-[#555555] mb-2">
             <span className="text-xs uppercase font-bold tracking-wider text-[#2D2D2D]">Inventory Value</span>
-            <span className="text-lg">📦</span>
+            <Package className="w-4 h-4 text-[#051A6E]" />
           </div>
-          <p className="text-2xl font-sans font-bold text-black">
+          <p className="text-2xl font-sans font-bold text-[#111111]">
             {formatInr(summary.totalInventoryValuationInr)}
           </p>
-          <div className="flex items-center gap-2 mt-2 text-xs text-neutral-500">
+          <div className="flex items-center gap-2 mt-2 text-xs text-[#555555]">
             <span>{summary.totalInventoryUnits} physical units</span>
             <span>•</span>
             <span>In warehouse</span>
@@ -106,16 +107,16 @@ export default function AdminOverviewClient({
         </div>
 
         {/* Inventory Health Alert */}
-        <div className="bg-white rounded-lg p-5 border border-[#E5E7EB] relative overflow-hidden">
-          <div className="flex items-center justify-between text-neutral-500 mb-2">
+        <div className="bg-white rounded-none p-5 border border-[#D6D5D0] relative overflow-hidden">
+          <div className="flex items-center justify-between text-[#555555] mb-2">
             <span className="text-xs uppercase font-bold tracking-wider text-[#2D2D2D]">Stock Alerts</span>
-            <span className="text-lg">⚠️</span>
+            <AlertTriangle className="w-4 h-4 text-[#B54708]" />
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-2xl font-sans font-bold text-amber-600">
+            <span className="text-2xl font-sans font-bold text-amber-700">
               {summary.lowStockVariantCount}
             </span>
-            <span className="text-xs text-neutral-500 font-medium">Low Stock SKUs</span>
+            <span className="text-xs text-[#555555] font-medium">Low Stock SKUs</span>
           </div>
           <div className="flex items-center gap-2 mt-2 text-xs">
             <span className="font-bold text-[#D92D20]">{summary.outOfStockVariantCount} Out of Stock</span>

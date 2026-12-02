@@ -255,17 +255,17 @@ export default function ChatMessage({
 export function TypingIndicator() {
   return (
     <div className="flex items-center gap-1.5 mb-4 text-left">
-      <div className="w-5 h-5 rounded-full bg-[#2A9D8F]/15 flex items-center justify-center text-[#2A9D8F]">
+      <div className="w-5 h-5 rounded-none bg-[#051A6E]/10 flex items-center justify-center text-[#051A6E]">
         <Sparkles className="w-3 h-3 animate-spin" style={{ animationDuration: "3s" }} />
       </div>
-      <div className="bg-[#FAF8F5] border border-[#e8e4db] rounded-2xl rounded-tl-xs px-3.5 py-2.5 flex items-center gap-1.5 shadow-2xs">
-        <span className="text-[11px] font-sans text-stone-500">
+      <div className="bg-[#F4F3EF] border border-[#D6D5D0] rounded-none px-3.5 py-2.5 flex items-center gap-1.5 shadow-2xs">
+        <span className="text-[11px] font-inter text-[#555555]">
           Consulting the atelier catalog
         </span>
-        <div className="flex items-center gap-1 ml-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2A9D8F] animate-bounce" style={{ animationDelay: "0ms" }} />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2A9D8F] animate-bounce" style={{ animationDelay: "150ms" }} />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2A9D8F] animate-bounce" style={{ animationDelay: "300ms" }} />
+        <div className="flex items-center gap-1 ml-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#051A6E] animate-pulse" style={{ animationDuration: "1s", animationDelay: "0ms" }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#051A6E] animate-pulse" style={{ animationDuration: "1s", animationDelay: "200ms" }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#051A6E] animate-pulse" style={{ animationDuration: "1s", animationDelay: "400ms" }} />
         </div>
       </div>
     </div>
